@@ -30,13 +30,6 @@
         <java.version>17</java.version>
     </properties>
     <dependencies>
-        <dependency>
-            <groupId>ru.kozhukhov</groupId>
-            <artifactId>DeliveryApp.Core</artifactId>
-            <version>1.0-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-
         <!-- spring-boot-starter -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
