@@ -41,4 +41,9 @@ public class Order {
 
     @Column(name = "location_y")
     private Integer locationY;
+
+    @PrePersist
+    public void prePersist() {
+        this.createDate = Instant.now();
+    }
 }
