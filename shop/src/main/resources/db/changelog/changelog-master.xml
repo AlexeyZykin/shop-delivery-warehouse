@@ -1,0 +1,21 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd">
+
+    <changeSet id="create_schema" author="Zykin Alexey">
+        <sqlFile path="0-init/001-shop_scheme.sql" dbms="postgresql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="create_products_table" author="Zykin Alexey">
+        <sqlFile path="0-init/002-create_products_table.sql" dbms="postgresql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="create_users_table" author="Zykin Alexey">
+        <sqlFile path="0-init/003-create_users_table.sql" dbms="postgresql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="create_orders_table" author="Zykin Alexey">
+        <sqlFile path="0-init/004-create_orders_table.sql" dbms="postgresql" relativeToChangelogFile="true"/>
+    </changeSet>
+</databaseChangeLog>

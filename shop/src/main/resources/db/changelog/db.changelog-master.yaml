@@ -1,3 +1,4 @@
 databaseChangeLog:
-  - includeAll:
-      path: /db/changelog/0-init/*
+  - include:
+      file: changelog-master.xml
+      relativeToChangelogFile: true
