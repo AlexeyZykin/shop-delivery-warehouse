@@ -17,6 +17,29 @@ import java.util.UUID;
 @Table(name = "courier")
 public class Courier {
 
+    /**
+     * Класс, представляющий сущность курьера в базе данных.
+     * Хранит информацию о курьере, включая уникальный идентификатор, ФИО и тип транспорта.
+     *
+     * <p>Поля:
+     * <ul>
+     *     <li>{@link #id} — уникальный идентификатор курьера (генерируется с использованием UUID).</li>
+     *     <li>{@link #fio} — ФИО курьера (обязательное поле).</li>
+     *     <li>{@link #transport} — тип транспорта курьера (перечисление: FOOT, MOTORCYCLE, CAR).</li>
+     * </ul>
+     *
+     * <p>Вложенные перечисления:
+     * <ul>
+     *     <li>{@link Transport} — перечисление, определяющее возможные типы транспорта:
+     *         <ul>
+     *             <li>{@link Transport#FOOT} — пеший курьер.</li>
+     *             <li>{@link Transport#MOTORCYCLE} — курьер на мотоцикле.</li>
+     *             <li>{@link Transport#CAR} — курьер на автомобиле.</li>
+     *         </ul>
+     *     </li>
+     * </ul>
+     */
+
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
