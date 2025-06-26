@@ -1,7 +1,3 @@
 databaseChangeLog:
   - includeAll:
       path: /db/changelog/0-init/*
-  - includeAll:
-      path: /db/changelog/1-create-order/*
-  - includeAll:
-      path: /db/changelog/2-create-courier/*
