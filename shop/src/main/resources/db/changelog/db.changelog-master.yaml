@@ -1,4 +1,0 @@
-databaseChangeLog:
-  - include:
-      file: changelog-master.xml
-      relativeToChangelogFile: true
