@@ -1,4 +1,4 @@
-package com.example.warehouse.entity;
+package com.example.warehouse.product.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,18 +16,6 @@ import java.util.UUID;
 
 /**
  * Класс для хранения информации о товарах на складе.
- * <p>
- * Содержит уникальное имя, размер и количество доступных единиц товара на складе.
- * </p>
- * <p>
- * Основные поля:
- *     <ul>
- *         <li><b>id</b> - уникальный идентификатор товара</li>
- *         <li><b>name</b> - уникальное название товара</li>
- *         <li><b>size</b> - размер товара (значения: 1, 2, 3)</li>
- *         <li><b>count</b> - количество доступных единиц товара на складе</li>
- *     </ul>
- * </p>
  */
 @Getter
 @Setter

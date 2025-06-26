@@ -1,4 +1,4 @@
-package com.example.warehouse.entity;
+package com.example.warehouse.order.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,17 +16,6 @@ import java.util.UUID;
 
 /**
  * Класс для хранения информации о заказах магазина на складе.
- * <p>
- * Каждый заказ связывается с конкретным товаром и содержит идентификатор заказа магазина.
- * </p>
- * <p>
- * Основные поля:
- *     <ul>
- *         <li><b>id</b> - уникальный идентификатор заказа</li>
- *         <li><b>shopOrderId</b> - внешний идентификатор заказа магазина</li>
- *         <li><b>productId</b> - идентификатор товара заказа</li>
- *     </ul>
- * </p>
  */
 @Getter
 @Setter
