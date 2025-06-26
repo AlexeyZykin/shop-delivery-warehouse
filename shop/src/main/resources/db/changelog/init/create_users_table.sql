@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS shop.users (
+    id UUID PRIMARY KEY,
+    fio VARCHAR(255) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL,
+    location_x INTEGER NOT NULL,
+    location_y INTEGER NOT NULL
+);
