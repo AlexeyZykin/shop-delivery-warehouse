@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+
 @Slf4j
 @RestController
 @RequestMapping("api/delivery/v1")
@@ -21,6 +22,15 @@ public class OrderController {
 
     private final OrderMapper orderMapper;
     private final OrderService orderService;
+
+
+    /**
+     * ?????? ?? ????????? ?????? ?????? ? ????????.
+     *
+     * @param orderDto ?????? ? ??????? ?????? (shopOrderId, size, locationX, locationY)
+     * @return {@link ResponseEntity} ? ???????{@link OrderDto}, ?????? 200(OK)
+     * @throws jakarta.validation.ConstraintViolationException
+     */
 
     @PostMapping("/receive-order")
     public ResponseEntity<OrderDto> receiveOrder(@Valid @RequestBody CreateOrderDto orderDto) {
