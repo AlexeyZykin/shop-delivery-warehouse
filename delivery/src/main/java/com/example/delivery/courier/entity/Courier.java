@@ -1,4 +1,4 @@
-package com.example.delivery.courier.model;
+package com.example.delivery.courier.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

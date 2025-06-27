@@ -1,4 +1,4 @@
-package com.example.delivery.order.model;
+package com.example.delivery.order.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -25,7 +25,6 @@ import java.util.UUID;
 @AllArgsConstructor
 @Builder
 @Entity
-@EntityListeners(AuditingEntityListener.class)
 @Table(name = "orders")
 public class Order {
 
