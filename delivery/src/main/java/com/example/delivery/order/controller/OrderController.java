@@ -25,13 +25,13 @@ public class OrderController {
 
 
     /**
-     * ?????? ?? ????????? ?????? ?????? ? ????????.
+     * Получение заказа в доставку.
      *
-     * @param orderDto ?????? ? ??????? ?????? (shopOrderId, size, locationX, locationY)
-     * @return {@link ResponseEntity} ? ???????{@link OrderDto}, ?????? 200(OK)
+     * @param orderDto С содержанием (shopOrderId, size, locationX, locationY)
+     * @return {@link ResponseEntity<OrderDto>}, 200(OK)
      * @throws jakarta.validation.ConstraintViolationException
+     * @throws com.example.delivery.exceptions.DuplicateException
      */
-
     @PostMapping("/receive-order")
     public ResponseEntity<OrderDto> receiveOrder(@Valid @RequestBody CreateOrderDto orderDto) {
         log.info("Received endpoint receive-order. order={}", orderDto);
