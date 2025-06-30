@@ -36,7 +36,7 @@ public class UserController {
      * @return {@link UserDto}, HTTP-status 201 CREATED
      * @throws ConstraintViolationException
      * */
-    @PostMapping()
+    @PostMapping("/create-user")
     public ResponseEntity<?> createUser(
             @RequestParam @NotBlank String fio,
             @RequestParam @NotBlank @Email String email,

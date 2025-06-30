@@ -47,7 +47,7 @@ public class UserControllerTest {
                 .thenReturn(validUser);
         when(userMapper.toDto(any())).thenReturn(dto);
 
-        this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user")
+        this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user/create-user")
                         .param("fio","Кононова Юлия Александровна")
                         .param("email","test@test.com")
                         .param("location_x", "123")
@@ -61,7 +61,7 @@ public class UserControllerTest {
 
     @Test
     void createUser_incorrectEmail() throws Exception {
-        this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user")
+        this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user/create-user")
                         .param("fio","Кононова Юлия Александровна")
                         .param("email","incorrect email")
                         .param("location_x", "123")
@@ -71,7 +71,7 @@ public class UserControllerTest {
 
     @Test
     void createUser_incorrectFio() throws Exception {
-        this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user")
+        this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user/create-user")
                         .param("fio","")
                         .param("email","test1@gmail.com")
                         .param("location_x", "123")
