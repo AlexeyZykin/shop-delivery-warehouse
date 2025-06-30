@@ -4,7 +4,6 @@ import ru.itone.warehouse.product.dto.ProductRequest;
 import ru.itone.warehouse.product.dto.ProductDto;
 import ru.itone.warehouse.product.entity.Product;
 import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface ProductMapper {
