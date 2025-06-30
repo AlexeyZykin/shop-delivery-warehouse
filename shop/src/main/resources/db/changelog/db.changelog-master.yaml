@@ -1,4 +1,13 @@
 databaseChangeLog:
-  - includeAll:
-      path: /init
+  - include:
+      file: /init/shop_scheme.sql
+      relativeToChangelogFile: true
+  - include:
+      file: /init/create_products_table.sql
+      relativeToChangelogFile: true
+  - include:
+      file: /init/create_users_table.sql
+      relativeToChangelogFile: true
+  - include:
+      file: /init/create_orders_table.sql
       relativeToChangelogFile: true
