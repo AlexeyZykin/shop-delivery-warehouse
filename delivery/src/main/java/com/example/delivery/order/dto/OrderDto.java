@@ -1,5 +1,7 @@
 package com.example.delivery.order.dto;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Builder;
@@ -17,7 +19,8 @@ public class OrderDto {
     @NotNull
     UUID shopOrderId;
 
-    @Positive
+    @NotNull
+    @Min(1) @Max(3)
     Integer size;
 
     @NotNull
