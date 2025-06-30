@@ -20,9 +20,8 @@ public class SchemaInitializer implements BeanPostProcessor {
 
     @Override
     public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
-        if (bean instanceof DataSource) {
-            DataSource dataSource = (DataSource) bean;
-            try(Connection con = dataSource.getConnection()) {
+        if (bean instanceof DataSource dataSource) {
+            try (Connection con = dataSource.getConnection()) {
                 Statement statement = con.createStatement();
                 statement.execute(String.format("%s %s", CREATE_SCHEMA_SQL, schemaName));
             } catch (SQLException e) {

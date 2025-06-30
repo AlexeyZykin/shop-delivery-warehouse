@@ -1,5 +1,6 @@
 package ru.itone.jun2middle.shop.model.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 import lombok.Value;
 
@@ -7,7 +8,7 @@ import lombok.Value;
 @Builder
 public class ExceptionResponse {
 
-    Integer statusCode;
+    @JsonProperty("status_code") Integer statusCode;
 
     String message;
 
