@@ -12,6 +12,8 @@ import ru.itone.warehouse.product.mapper.ProductMapper;
 import ru.itone.warehouse.product.repository.ProductRepository;
 import ru.itone.warehouse.product.service.ProductServiceImpl;
 
+import java.util.Optional;
+
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -33,7 +35,7 @@ public class ProductServiceImplTest {
         productRequest.setName("Sweets");
         productRequest.setCount(12);
 
-        when(productRepository.findProductByName("Sweets")).thenReturn(null);
+        when(productRepository.findProductByName("Sweets")).thenReturn(Optional.empty());
 
         Product product = new Product();
         product.setName("Sweets");
@@ -68,7 +70,7 @@ public class ProductServiceImplTest {
         product.setName("Bread");
         product.setCount(13);
 
-        when(productRepository.findProductByName("Bread")).thenReturn(product);
+        when(productRepository.findProductByName("Bread")).thenReturn(Optional.of(product));
 
         Product updatedProduct = new Product();
         updatedProduct.setName("Bread");

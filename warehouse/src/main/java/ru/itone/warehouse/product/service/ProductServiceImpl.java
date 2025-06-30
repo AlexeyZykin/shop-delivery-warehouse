@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -18,12 +20,15 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductDto addOrUpdateProduct(ProductRequest productRequest) {
-        Product product = productRepository.findProductByName(productRequest.getName());
-        if (product == null) {
+        Optional<Product> optionalProduct  = productRepository.findProductByName(productRequest.getName());
+
+        Product product;
+        if (optionalProduct.isEmpty()) {
             product = productMapper.toEntity(productRequest);
             product = productRepository.save(product);
             log.info("Product with name {} was added", productRequest.getName());
         } else {
+            product = optionalProduct.get();
             product.setCount(productRequest.getCount() + product.getCount());
             product = productRepository.save(product);
             log.info("Product with name {} updated and count increased to {}", productRequest.getName(), product.getCount());
