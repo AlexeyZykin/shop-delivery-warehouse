@@ -29,8 +29,8 @@ public class OrderController {
      *
      * @param orderDto С содержанием (shopOrderId, size, locationX, locationY)
      * @return {@link ResponseEntity<OrderDto>}, 200(OK)
-     * @throws jakarta.validation.ConstraintViolationException
-     * @throws com.example.delivery.exceptions.DuplicateException
+     * @throws jakarta.validation.ConstraintViolationException Невалидный {@link OrderDto} 400(BAD_REQUEST)
+     * @throws com.example.delivery.exceptions.DuplicateException Заказ с таким shopOrderId уже существует 409(CONFLICT)
      */
     @PostMapping("/receive-order")
     public ResponseEntity<OrderDto> receiveOrder(@Valid @RequestBody CreateOrderDto orderDto) {
