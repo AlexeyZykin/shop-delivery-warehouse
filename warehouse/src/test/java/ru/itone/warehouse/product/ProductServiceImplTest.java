@@ -31,9 +31,10 @@ public class ProductServiceImplTest {
 
     @Test
     void addOrUpdateProduct_addNewProduct_whenNotExists() {
-        ProductRequest productRequest = new ProductRequest();
-        productRequest.setName("Sweets");
-        productRequest.setCount(12);
+        ProductRequest productRequest = ProductRequest.builder()
+                .name("Sweets")
+                .count(12)
+                .build();
 
         when(productRepository.findProductByName("Sweets")).thenReturn(Optional.empty());
 
@@ -44,9 +45,10 @@ public class ProductServiceImplTest {
         when(productMapper.toEntity(productRequest)).thenReturn(product);
         when(productRepository.save(product)).thenReturn(product);
 
-        ProductDto productDto = new ProductDto();
-        productDto.setName("Sweets");
-        productDto.setCount(12);
+        ProductDto productDto = ProductDto.builder()
+                .name("Sweets")
+                .count(12)
+                .build();
 
         when(productMapper.toResponse(product)).thenReturn(productDto);
 
@@ -62,9 +64,10 @@ public class ProductServiceImplTest {
 
     @Test
     void addOrUpdateProduct_updateProduct_whenExists() {
-        ProductRequest productRequest = new ProductRequest();
-        productRequest.setName("Bread");
-        productRequest.setCount(23);
+        ProductRequest productRequest = ProductRequest.builder()
+                .name("Bread")
+                .count(23)
+                .build();
 
         Product product = new Product();
         product.setName("Bread");
@@ -78,9 +81,10 @@ public class ProductServiceImplTest {
 
         when(productRepository.save(product)).thenReturn(updatedProduct);
 
-        ProductDto productDto = new ProductDto();
-        productDto.setName("Bread");
-        productDto.setCount(36);
+        ProductDto productDto = ProductDto.builder()
+                .name("Bread")
+                .count(36)
+                .build();
 
         when(productMapper.toResponse(updatedProduct)).thenReturn(productDto);
 
