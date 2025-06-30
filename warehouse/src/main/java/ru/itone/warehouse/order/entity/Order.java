@@ -1,4 +1,4 @@
-package com.example.warehouse.order.entity;
+package ru.itone.warehouse.order.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

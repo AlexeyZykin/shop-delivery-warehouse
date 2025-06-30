@@ -1,4 +1,4 @@
-package com.example.warehouse;
+package ru.itone.warehouse;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
