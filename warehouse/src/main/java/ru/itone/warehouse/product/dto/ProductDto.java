@@ -12,8 +12,8 @@ import java.util.UUID;
 @Value
 @Builder
 public class ProductDto {
-    private UUID id;
-    private String name;
-    private int size;
-    private int count;
+    UUID id;
+    String name;
+    int size;
+    int count;
 }
