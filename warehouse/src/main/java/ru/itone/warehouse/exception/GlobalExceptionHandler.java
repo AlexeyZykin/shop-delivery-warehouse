@@ -17,9 +17,9 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ProductNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleProductNotFound(ProductNotFoundException e) {
+    public ExceptionResponse handleProductNotFound(ProductNotFoundException e) {
         log.warn("Product not found: {}", e.getMessage());
-        return ErrorResponse.builder()
+        return ExceptionResponse.builder()
                 .message(e.getMessage())
                 .code("PRODUCT_NOT_FOUND")
                 .status("NOT_FOUND")
@@ -34,9 +34,9 @@ public class GlobalExceptionHandler {
             MethodArgumentTypeMismatchException.class
     })
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ErrorResponse handleValidation(Exception e) {
+    public ExceptionResponse handleValidation(Exception e) {
         log.error("Validation error: {}", e.getMessage());
-        return ErrorResponse.builder()
+        return ExceptionResponse.builder()
                 .message(e.getMessage())
                 .code("VALIDATION_ERROR")
                 .status("BAD_REQUEST")
@@ -45,9 +45,9 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErrorResponse handleOtherException(Exception e) {
+    public ExceptionResponse handleOtherException(Exception e) {
         log.error("OtherException: {}", e.getMessage());
-        return ErrorResponse.builder()
+        return ExceptionResponse.builder()
                 .message("Internal server error")
                 .code("INTERNAL_SERVER_ERROR")
                 .status("INTERNAL_SERVER_ERROR")
