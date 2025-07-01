@@ -11,6 +11,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.ValidationException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+
 
 @RestController
 @RequestMapping("api/warehouse/v1")
@@ -21,12 +25,17 @@ public class ProductController {
 
     /**
      * Увеличить количество существующего товара или добавить новый
+     *
      * @param request name, size, count.
      * @return обновленный товар.
-     */
+     * @throws ValidationException             если не валидны входные данные.
+     * @throws HttpMessageNotReadableException если не удалось прочитать тело запроса
+     * @throws MethodArgumentNotValidException если передан непаривльный тип в параметр
+     * @throws RuntimeException                если произошла любая другая ошибка
+     **/
 
     @PostMapping("/product")
-    public ResponseEntity<ProductDto> addOrUpdateProduct(@Valid @RequestBody ProductRequest request){
+    public ResponseEntity<ProductDto> addOrUpdateProduct(@Valid @RequestBody ProductRequest request) {
         return ResponseEntity.ok(productService.addOrUpdateProduct(request));
     }
 }
