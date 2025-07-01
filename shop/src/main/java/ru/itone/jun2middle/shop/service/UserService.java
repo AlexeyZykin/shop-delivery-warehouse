@@ -14,28 +14,19 @@ public class UserService {
     public User createUser(
             String fio, String email, Integer locationX, Integer locationY
     ) {
+        User user = User.builder()
+                .fio(fio)
+                .email(email)
+                .locationX(locationX)
+                .locationY(locationY)
+                .build();
+
         return userRepository.findByFioIgnoreCase(fio)
                 .map(existingUser -> {
-                    var updatedUser = User.builder()
-                            .id(existingUser.getId())
-                            .fio(existingUser.getFio())
-                            .email(email)
-                            .locationX(locationX)
-                            .locationY(locationY)
-                            .build();
-                    return userRepository.save(updatedUser);
+                    user.setId(existingUser.getId());
+                    return userRepository.save(user);
                 })
-                .orElseGet(() -> {
-                    var newUser = User.builder()
-                            .id(null)
-                            .fio(fio)
-                            .email(email)
-                            .locationX(locationX)
-                            .locationY(locationY)
-                            .build();
-                    return userRepository.save(newUser);
-                });
+                .orElseGet(() -> userRepository.save(user));
     }
-
 
 }

@@ -26,9 +26,6 @@ public class UserServiceTest {
             DockerImageName.parse("postgres:latest"));
 
     @Autowired
-    JdbcTemplate jdbcTemplate;
-
-    @Autowired
     UserService userService;
 
     @Autowired
@@ -53,7 +50,7 @@ public class UserServiceTest {
 
     @BeforeEach
     void clear() {
-        jdbcTemplate.execute("TRUNCATE TABLE shop.users CASCADE;");
+        userRepository.deleteAll();
     }
 
     @Test
