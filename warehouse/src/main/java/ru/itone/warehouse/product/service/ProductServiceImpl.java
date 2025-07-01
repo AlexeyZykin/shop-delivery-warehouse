@@ -20,19 +20,20 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductDto addOrUpdateProduct(ProductRequest productRequest) {
-        Optional<Product> optionalProduct  = productRepository.findProductByName(productRequest.getName());
+        Optional<Product> optionalProduct = productRepository.findProductByName(productRequest.getName());
 
-        Product product;
-        if (optionalProduct.isEmpty()) {
-            product = productMapper.toEntity(productRequest);
-            product = productRepository.save(product);
-            log.info("Product with name {} was added", productRequest.getName());
-        } else {
-            product = optionalProduct.get();
-            product.setCount(productRequest.getCount() + product.getCount());
-            product = productRepository.save(product);
-            log.info("Product with name {} updated and count increased to {}", productRequest.getName(), product.getCount());
-        }
-        return productMapper.toResponse(product);
+        Product product = optionalProduct
+                .map(existingProduct -> {
+                    existingProduct.setCount(existingProduct.getCount() + productRequest.getCount());
+                    log.info("Product with name {} updated and count increased to {}", productRequest.getName(), existingProduct.getCount());
+                    return existingProduct;
+                })
+                .orElseGet(() -> {
+                    Product newProduct = productMapper.toEntity(productRequest);
+                    log.info("Product with name {} was added", productRequest.getName());
+                    return newProduct;
+                });
+
+        return productMapper.toResponse(productRepository.save(product));
     }
 }
