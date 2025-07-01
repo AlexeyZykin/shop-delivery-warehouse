@@ -8,10 +8,19 @@ import lombok.Value;
 @Builder
 public class ExceptionResponse {
 
+    /**
+     * Статус код исключения
+    * */
     @JsonProperty("status_code") Integer statusCode;
 
+    /**
+     * Сообщение об исключении
+     * */
     String message;
 
+    /**
+     * Дата и время возникновения исключения
+     * */
     String timestamp;
 
 

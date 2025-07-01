@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import ru.itone.jun2middle.shop.mapper.UserMapper;
@@ -48,10 +49,15 @@ public class UserControllerTest {
         when(userMapper.toDto(any())).thenReturn(dto);
 
         this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user/create-user")
-                        .param("fio","Кононова Юлия Александровна")
-                        .param("email","test@test.com")
-                        .param("location_x", "123")
-                        .param("location_y", "123"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "fio": "Кононова Юлия Александровна",
+                                    "email": "test1@gmail.com",
+                                    "location_x": 123,
+                                    "location_y": 123
+                                }
+                              """))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.fio").value("Кононова Юлия Александровна"))
                 .andExpect(jsonPath("$.email").value("test1@gmail.com"))
@@ -62,20 +68,30 @@ public class UserControllerTest {
     @Test
     void createUser_incorrectEmail() throws Exception {
         this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user/create-user")
-                        .param("fio","Кононова Юлия Александровна")
-                        .param("email","incorrect email")
-                        .param("location_x", "123")
-                        .param("location_y", "123"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "fio": "Кононова Юлия Александровна",
+                                    "email": "incorrect email",
+                                    "location_x": 123,
+                                    "location_y": 123
+                                }
+                              """))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     void createUser_incorrectFio() throws Exception {
         this.mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/user/create-user")
-                        .param("fio","")
-                        .param("email","test1@gmail.com")
-                        .param("location_x", "123")
-                        .param("location_y", "123"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "fio": "",
+                                    "email": "test1@gmail.com",
+                                    "location_x": 123,
+                                    "location_y": 123
+                                }
+                              """))
                 .andExpect(status().isBadRequest());
     }
 
