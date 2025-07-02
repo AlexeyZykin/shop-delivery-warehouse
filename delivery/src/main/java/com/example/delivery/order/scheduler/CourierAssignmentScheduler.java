@@ -4,6 +4,7 @@ import com.example.delivery.courier.entity.Courier;
 import com.example.delivery.courier.repository.CourierRepository;
 import com.example.delivery.order.entity.Order;
 import com.example.delivery.order.repository.OrderRepository;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -19,12 +20,13 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 @Service
+@Getter
 @RequiredArgsConstructor
 public class CourierAssignmentScheduler {
 
     // Константы для временных значений
-    private static final int SCHEDULER_TIMEOUT_MS = 10_000; // 10 секунд
-    private static final int COURIER_LOCK_TIME_SECONDS = 180; // 3 минуты
+    public static final int SCHEDULER_TIMEOUT_MS = 10_000; // 10 секунд
+    public static final int COURIER_LOCK_TIME_SECONDS = 180; // 3 минуты
 
     private final OrderRepository orderRepository;
     private final CourierRepository courierRepository;
