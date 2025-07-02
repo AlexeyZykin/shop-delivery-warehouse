@@ -6,6 +6,9 @@ import lombok.Value;
 
 import java.util.UUID;
 
+/**
+ * Dto пользователя с ID, ФИО, email и координатами местоположения для доставки
+ * */
 @Value
 @Builder
 public class UserDto {

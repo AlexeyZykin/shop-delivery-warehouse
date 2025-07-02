@@ -1,0 +1,86 @@
+package ru.itone.jun2middle.shop.controller;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import ru.itone.jun2middle.shop.mapper.OrderMapper;
+import ru.itone.jun2middle.shop.model.dto.OrderDto;
+import ru.itone.jun2middle.shop.model.entity.Order;
+import ru.itone.jun2middle.shop.service.OrderService;
+
+import java.util.UUID;
+
+import static org.hamcrest.Matchers.notNullValue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(controllers = OrderController.class)
+public class OrderControllerTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    @MockBean
+    OrderService orderService;
+
+    @MockBean
+    OrderMapper orderMapper;
+
+    @Test
+    void createOrder_validRequest() throws Exception {
+        var orderDto = OrderDto.builder()
+                .id(UUID.fromString("c1a7025a-3f61-4542-a9a5-2968d406ccab"))
+                .productId(UUID.fromString("999aa405-d7eb-4a6e-88a5-272eaeefdd18"))
+                .userId(UUID.fromString("14a88c98-d710-49ca-99c2-6c3749311b71"))
+                .build();
+        when(orderService.createOrder(any(), any())).thenReturn(new Order());
+        when(orderMapper.toDto(any())).thenReturn(orderDto);
+
+        mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/order/create-order")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "product_id": "999aa405-d7eb-4a6e-88a5-272eaeefdd18",
+                            "user_id": "14a88c98-d710-49ca-99c2-6c3749311b71"
+                        }
+                        """))
+                .andExpect(status().is2xxSuccessful())
+                .andExpect(jsonPath("$.id").value(orderDto.getId().toString()))
+                .andExpect(jsonPath("$.product_id").value(orderDto.getProductId().toString()))
+                .andExpect(jsonPath("$.user_id").value(orderDto.getUserId().toString()));
+    }
+
+    @Test
+    void createOrder_invalidRequest() throws Exception {
+        var orderDto = OrderDto.builder()
+                .id(UUID.fromString("c1a7025a-3f61-4542-a9a5-2968d406ccab"))
+                .productId(UUID.fromString("999aa405-d7eb-4a6e-88a5-272eaeefdd18"))
+                .userId(UUID.fromString("14a88c98-d710-49ca-99c2-6c3749311b71"))
+                .build();
+        when(orderService.createOrder(any(), any())).thenReturn(new Order());
+        when(orderMapper.toDto(any())).thenReturn(orderDto);
+
+        mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/order/create-order")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                        {
+                            "product_id": null,
+                            "user_id": null
+                        }
+                        """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.message").exists())
+                .andExpect(jsonPath("$.message").value(notNullValue()))
+                .andExpect(jsonPath("$.timestamp").exists())
+                .andExpect(jsonPath("$.timestamp").value(notNullValue()));
+    }
+
+
+}
