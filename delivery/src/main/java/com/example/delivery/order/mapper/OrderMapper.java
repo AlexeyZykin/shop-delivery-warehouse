@@ -1,6 +1,6 @@
 package com.example.delivery.order.mapper;
 
-import com.example.delivery.order.dto.CreateOrderDto;
+import com.example.delivery.order.dto.OrderRequest;
 import com.example.delivery.order.dto.OrderDto;
 import com.example.delivery.order.entity.Order;
 import org.mapstruct.Mapper;
@@ -11,7 +11,7 @@ public interface OrderMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createDate", ignore = true)
-    Order toEntity(CreateOrderDto orderDto);
+    Order toEntity(OrderRequest orderDto);
 
     @Mapping(target = "createDate", ignore = true)
     Order toEntity(OrderDto orderDto);

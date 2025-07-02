@@ -29,7 +29,7 @@ import java.util.UUID;
 public class OrderService {
 
     private static final String WAREHOUSE_RESERVE_ORDER_URI = "http://localhost:8080/api/warehouse/v1/order/reserve-order";
-    private static final String DELIVERY_SEND_ORDER_URI = "http://localhost:8080/api/delivery/v1/order/create-order";
+    private static final String DELIVERY_SEND_ORDER_URI = "http://localhost:8080/api/delivery/v1/order/send-order";
 
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
