@@ -21,16 +21,26 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
 
+    /**
+     * Добавляет новый товар или увеличивает количество существующего товара
+     *
+     * @param productRequest данные товара
+     * @return обновленный товар
+     * @throws WarehouseCapacityExceedException если будет превышена вместимость склада
+     */
     @Override
     public ProductDto addOrUpdateProduct(ProductRequest productRequest) {
         Optional<Product> optionalProduct = productRepository.findProductByName(productRequest.getName());
 
+        // Подсчет общего количества товаров на складе
         int currentTotal = productRepository.findAll().stream()
                 .mapToInt(Product::getCount)
                 .sum();
 
         int additionalCount = productRequest.getCount();
 
+        // Если товар существует, отнимаем его текущее количество
+        // чтобы не считать повторно при добавлении нового количества
         if (optionalProduct.isPresent()) {
             currentTotal -= optionalProduct.get().getCount();
         }
@@ -52,6 +62,11 @@ public class ProductServiceImpl implements ProductService {
         return productMapper.toResponse(productRepository.save(product));
     }
 
+    /**
+     * Возвращает список всех товаров которые есть складе
+     *
+     * @return список всех товаров
+     */
     @Override
     public List<ProductDto> getAllProducts() {
         return productRepository.findAll().stream()
@@ -59,6 +74,12 @@ public class ProductServiceImpl implements ProductService {
                 .toList();
     }
 
+    /**
+     * Проверяет не превышена ли вместимость склада < 100
+     *
+     * @param totalCapacity общее количество товаров
+     * @throws WarehouseCapacityExceedException
+     */
     private void checkWarehouseCapacity(int totalCapacity) {
         if (totalCapacity > WAREHOUSE_CAPACITY) {
             throw new WarehouseCapacityExceedException("Warehouse cannot store more than " + WAREHOUSE_CAPACITY);

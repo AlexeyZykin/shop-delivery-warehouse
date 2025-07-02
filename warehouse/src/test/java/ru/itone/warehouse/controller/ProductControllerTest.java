@@ -77,7 +77,7 @@ public class ProductControllerTest {
         when(productService.getAllProducts()).thenReturn(products);
 
         mockMvc.perform(get("/api/warehouse/v1/products")
-                        .contentType(MediaType.APPLICATION_JSON))
+                        .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value("Milk"))
                 .andExpect(jsonPath("$[0].size").value(2))
