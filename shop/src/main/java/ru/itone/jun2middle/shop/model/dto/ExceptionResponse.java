@@ -1,17 +1,21 @@
 package ru.itone.jun2middle.shop.model.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Builder;
 import lombok.Value;
 
+/**
+ * Ответ апи при возникших исключениях
+ * */
 @Value
 @Builder
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ExceptionResponse {
 
     /**
-     * Статус код исключения
-    * */
-    @JsonProperty("status_code") Integer statusCode;
+     * HTTP-статус
+     * */
+    String status;
 
     /**
      * Сообщение об исключении
