@@ -52,11 +52,14 @@ public class CourierAssignmentScheduler {
         // Очистка просроченных блокировок курьеров
         cleanupExpiredLocks();
 
+        // Работаем с данным заказом
+        Order currentOrder = earliestOrder.get();
+
         // Поиск подходящего курьера
-        Optional<Courier> assignedCourier = findSuitableCourier(earliestOrder.get().getSize());
+        Optional<Courier> assignedCourier = findSuitableCourier(currentOrder.getSize());
 
         if (assignedCourier.isEmpty()) {
-            log.info("No suitable courier available for order: {}", earliestOrder.get().getId());
+            log.info("No suitable courier available for order: {}", currentOrder.getId());
             return;
         }
 
