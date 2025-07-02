@@ -22,6 +22,10 @@ import java.util.concurrent.ConcurrentHashMap;
 @RequiredArgsConstructor
 public class CourierAssignmentScheduler {
 
+    // Константы для временных значений
+    private static final int SCHEDULER_TIMEOUT_MS = 10_000; // 10 секунд
+    private static final int COURIER_LOCK_TIME_SECONDS = 180; // 3 минуты
+
     private final OrderRepository orderRepository;
     private final CourierRepository courierRepository;
 
@@ -31,7 +35,7 @@ public class CourierAssignmentScheduler {
     /**
      * Метод, запускаемый каждые 10 секунд для назначения заказов курьерам.
      */
-    @Scheduled(fixedRate = 10000) // 10 секунд
+    @Scheduled(fixedRate = SCHEDULER_TIMEOUT_MS) // 10 секунд
     public void assignOrdersToCouriers() {
         log.info("Starting order assignment scheduler");
 
@@ -61,7 +65,7 @@ public class CourierAssignmentScheduler {
                 earliestOrder.get().getId(), assignedCourier.get().getFio(), assignedCourier.get().getTransport());
 
         // Пометка курьера как недоступного на 3 минуты (180 секунд)
-        unavailableCouriers.put(assignedCourier.get().getId(), Instant.now().plusSeconds(180));
+        unavailableCouriers.put(assignedCourier.get().getId(), Instant.now().plusSeconds(COURIER_LOCK_TIME_SECONDS));
 
         // Удаление заказа из базы данных
         orderRepository.delete(earliestOrder.get());
