@@ -1,0 +1,92 @@
+package com.example.delivery.order.scheduler;
+
+import com.example.delivery.courier.entity.Courier;
+import com.example.delivery.courier.repository.CourierRepository;
+import com.example.delivery.order.entity.Order;
+import com.example.delivery.order.repository.OrderRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+
+import java.time.Instant;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class CourierAssignmentScheduler {
+
+    private final OrderRepository orderRepository;
+    private final CourierRepository courierRepository;
+
+    // Отслеживание недоступных курьеров и времени их освобождения
+    private final Map<UUID, Instant> unavailableCouriers = new ConcurrentHashMap<>();
+
+    /**
+     * Метод, запускаемый каждые 10 секунд для назначения заказов курьерам.
+     */
+    @Scheduled(fixedRate = 10000) // 10 секунд
+    public void assignOrdersToCouriers() {
+        log.info("Starting order assignment scheduler");
+
+        // Получение самого раннего заказа с использованием Optional
+        Optional<Order> earliestOrder = orderRepository.findAll()
+                .stream()
+                .min(Comparator.comparing(Order::getCreateDate));
+
+        if (earliestOrder.isEmpty()) {
+            log.info("No orders found for assignment");
+            return;
+        }
+
+        // Очистка просроченных блокировок курьеров
+        cleanupExpiredLocks();
+
+        // Поиск подходящего курьера
+        Optional<Courier> assignedCourier = findSuitableCourier(earliestOrder.get().getSize());
+
+        if (assignedCourier.isEmpty()) {
+            log.info("No suitable courier available for order: {}", earliestOrder.get().getId());
+            return;
+        }
+
+        // Назначение заказа курьеру
+        log.info("Assigning order {} to courier {} with transport {}",
+                earliestOrder.get().getId(), assignedCourier.get().getFio(), assignedCourier.get().getTransport());
+
+        // Пометка курьера как недоступного на 3 минуты (180 секунд)
+        unavailableCouriers.put(assignedCourier.get().getId(), Instant.now().plusSeconds(180));
+
+        // Удаление заказа из базы данных
+        orderRepository.delete(earliestOrder.get());
+        log.info("Order {} removed from database after assignment", earliestOrder.get().getId());
+    }
+
+    /**
+     * Удаляет из карты курьеров, чье время недоступности истекло.
+     */
+    private void cleanupExpiredLocks() {
+        Instant now = Instant.now();
+        unavailableCouriers.entrySet().removeIf(entry -> entry.getValue().isBefore(now));
+    }
+
+    /**
+     * Находит доступного курьера с минимально достаточным транспортом для указанного размера заказа.
+     * @param orderSize размер заказа
+     * @return Optional, содержащий подходящего курьера, или пустой, если такого нет
+     */
+    private Optional<Courier> findSuitableCourier(Integer orderSize) {
+        List<Courier> couriers = courierRepository.findAll();
+
+        return couriers.stream()
+                .filter(courier -> !unavailableCouriers.containsKey(courier.getId())) // Доступные курьеры
+                .filter(courier -> courier.getTransport().getMaxSize() >= orderSize) // Могут обработать заказ
+                .min(Comparator.comparingInt(courier -> courier.getTransport().getMaxSize()));
+    }
+}

@@ -58,8 +58,17 @@ public class Courier {
     @Column(nullable = false, length = 31)
     private Transport transport;
 
+    @Getter
     public enum Transport {
-        FOOT, MOTORCYCLE, CAR
+        FOOT(1), // Максимальный размер заказа: 1
+        MOTORCYCLE(2), // Максимальный размер заказа: 2
+        CAR(3);  // Максимальный размер заказа: 3
+
+        private final int maxSize;
+
+        Transport(int maxSize) {
+            this.maxSize = maxSize;
+        }
     }
 }
 
