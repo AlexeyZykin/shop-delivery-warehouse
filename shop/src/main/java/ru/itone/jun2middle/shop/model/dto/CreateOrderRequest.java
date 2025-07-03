@@ -9,7 +9,7 @@ import java.util.UUID;
 
 /**
  * Запрос на создание заказа в магазине
- * */
+ */
 @Value
 @Builder
 public class CreateOrderRequest {
