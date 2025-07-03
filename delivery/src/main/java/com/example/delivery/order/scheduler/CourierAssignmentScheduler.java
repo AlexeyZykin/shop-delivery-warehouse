@@ -53,8 +53,6 @@ public class CourierAssignmentScheduler {
             log.info("No orders found for assignment");
             return;
         }
-
-        // Работаем с данным заказом
         Order currentOrder = earliestOrder.get();
 
         // Поиск подходящего курьера
@@ -64,7 +62,6 @@ public class CourierAssignmentScheduler {
             log.info("No suitable courier available for order: {}", currentOrder.getId());
             return;
         }
-
         Courier currentCourier = assignedCourier.get();
 
         // Назначение заказа курьеру
