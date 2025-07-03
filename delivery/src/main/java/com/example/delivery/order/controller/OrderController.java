@@ -1,6 +1,6 @@
 package com.example.delivery.order.controller;
 
-import com.example.delivery.order.dto.CreateOrderDto;
+import com.example.delivery.order.dto.OrderRequest;
 import com.example.delivery.order.dto.OrderDto;
 import com.example.delivery.order.mapper.OrderMapper;
 import com.example.delivery.order.service.OrderService;
@@ -32,8 +32,8 @@ public class OrderController {
      * @throws jakarta.validation.ConstraintViolationException Невалидный {@link OrderDto} 400(BAD_REQUEST)
      * @throws com.example.delivery.exceptions.DuplicateException Заказ с таким shopOrderId уже существует 409(CONFLICT)
      */
-    @PostMapping("/receive-order")
-    public ResponseEntity<OrderDto> receiveOrder(@Valid @RequestBody CreateOrderDto orderDto) {
+    @PostMapping("/send-order")
+    public ResponseEntity<OrderDto> receiveOrder(@Valid @RequestBody OrderRequest orderDto) {
         log.info("Received endpoint receive-order. order={}", orderDto);
 
         return ResponseEntity.ok(

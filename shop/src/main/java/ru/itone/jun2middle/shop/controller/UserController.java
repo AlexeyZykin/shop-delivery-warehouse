@@ -31,7 +31,7 @@ public class UserController {
      * @param createUserRequest {@link CreateUserRequest}  Входные данные для создания/обновления пользователя
      * @return {@link UserDto}, HTTP-status 201 CREATED
      * @throws ConstraintViolationException Не проходит валидация входных данных
-     * */
+     */
     @PostMapping("/create-user")
     public ResponseEntity<UserDto> createUser(
             @Valid @RequestBody CreateUserRequest createUserRequest
