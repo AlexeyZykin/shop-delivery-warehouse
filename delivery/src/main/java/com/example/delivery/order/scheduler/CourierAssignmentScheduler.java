@@ -41,6 +41,9 @@ public class CourierAssignmentScheduler {
     public void assignOrdersToCouriers() {
         log.info("Starting order assignment scheduler");
 
+        // Очистка просроченных блокировок курьеров
+        cleanupExpiredLocks();
+
         // Получение самого раннего заказа с использованием Optional
         Optional<Order> earliestOrder = orderRepository.findAll()
                 .stream()
@@ -50,9 +53,6 @@ public class CourierAssignmentScheduler {
             log.info("No orders found for assignment");
             return;
         }
-
-        // Очистка просроченных блокировок курьеров
-        cleanupExpiredLocks();
 
         // Работаем с данным заказом
         Order currentOrder = earliestOrder.get();
@@ -65,16 +65,18 @@ public class CourierAssignmentScheduler {
             return;
         }
 
+        Courier currentCourier = assignedCourier.get();
+
         // Назначение заказа курьеру
         log.info("Assigning order {} to courier {} with transport {}",
-                earliestOrder.get().getId(), assignedCourier.get().getFio(), assignedCourier.get().getTransport());
+                currentOrder.getId(), currentCourier.getFio(), currentCourier.getTransport());
 
         // Пометка курьера как недоступного на 3 минуты (180 секунд)
-        unavailableCouriers.put(assignedCourier.get().getId(), Instant.now().plusSeconds(COURIER_LOCK_TIME_SECONDS));
+        unavailableCouriers.put(currentCourier.getId(), Instant.now().plusSeconds(COURIER_LOCK_TIME_SECONDS));
 
         // Удаление заказа из базы данных
-        orderRepository.delete(earliestOrder.get());
-        log.info("Order {} removed from database after assignment", earliestOrder.get().getId());
+        orderRepository.delete(currentOrder);
+        log.info("Order {} removed from database after assignment", currentOrder.getId());
     }
 
     /**
