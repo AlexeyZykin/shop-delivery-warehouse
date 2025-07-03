@@ -32,10 +32,8 @@ public class ProductServiceImpl implements ProductService {
     public ProductDto addOrUpdateProduct(ProductRequest productRequest) {
         Optional<Product> optionalProduct = productRepository.findProductByName(productRequest.getName());
 
-        // Подсчет общего количества товаров на складе
-        int currentTotal = productRepository.findAll().stream()
-                .mapToInt(Product::getCount)
-                .sum();
+        // Получаем сумму товаров со склада и 0 если пусто
+        int currentTotal = Optional.ofNullable(productRepository.getTotalProductCount()).orElse(0);
 
         int additionalCount = productRequest.getCount();
 

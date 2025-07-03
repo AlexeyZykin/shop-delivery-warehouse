@@ -109,7 +109,7 @@ public class ProductServiceImplTest {
         existingProduct.setName("Bread");
         existingProduct.setCount(96);
 
-        when(productRepository.findAll()).thenReturn(List.of(existingProduct));
+        when(productRepository.getTotalProductCount()).thenReturn(96);
 
         ProductRequest productRequest = ProductRequest.builder()
                 .name("Milk")
@@ -120,7 +120,7 @@ public class ProductServiceImplTest {
             productService.addOrUpdateProduct(productRequest);
         });
 
-        verify(productRepository).findAll();
+        verify(productRepository).getTotalProductCount();
         verify(productRepository, never()).save(any());
     }
 
