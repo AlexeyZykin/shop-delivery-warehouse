@@ -43,6 +43,17 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
+    @ExceptionHandler(WarehouseCapacityExceedException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ExceptionResponse handleCapacityExceeded(WarehouseCapacityExceedException e) {
+        log.warn("Warehouse capacity exceeded: {}", e.getMessage());
+        return ExceptionResponse.builder()
+                .message(e.getMessage())
+                .code("WAREHOUSE_CAPACITY_EXCEED")
+                .status("BAD_REQUEST")
+                .build();
+    }
+
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ExceptionResponse handleOtherException(Exception e) {
