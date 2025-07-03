@@ -11,9 +11,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import ru.itone.jun2middle.shop.exception.ProductNotFoundException;
-import ru.itone.jun2middle.shop.exception.ProductOutOfStockException;
-import ru.itone.jun2middle.shop.exception.UserNotFoundException;
 import ru.itone.jun2middle.shop.mapper.OrderMapper;
 import ru.itone.jun2middle.shop.model.dto.CreateOrderRequest;
 import ru.itone.jun2middle.shop.model.dto.OrderDto;
@@ -34,7 +31,7 @@ public class OrderController {
      * @param createOrderRequest Входные данные для создания заказа
      * @return {@link ResponseEntity<OrderDto>}
      * @throws MethodArgumentNotValidException Не прошла валидация входных данных
-     * */
+     */
     @PostMapping("/create-order")
     public ResponseEntity<OrderDto> createOrder(
             @Valid @RequestBody CreateOrderRequest createOrderRequest

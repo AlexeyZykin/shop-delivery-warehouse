@@ -13,9 +13,9 @@ import ru.itone.jun2middle.shop.exception.ProductNotFoundException;
 import ru.itone.jun2middle.shop.exception.ProductOutOfStockException;
 import ru.itone.jun2middle.shop.exception.UserNotFoundException;
 import ru.itone.jun2middle.shop.model.dto.ExceptionResponse;
-import ru.itone.jun2middle.shop.model.dto.SendOrderToDeliveryRequest;
 import ru.itone.jun2middle.shop.model.dto.ReserveOrderRequest;
 import ru.itone.jun2middle.shop.model.dto.ReserveOrderResponse;
+import ru.itone.jun2middle.shop.model.dto.SendOrderToDeliveryRequest;
 import ru.itone.jun2middle.shop.model.entity.Order;
 import ru.itone.jun2middle.shop.model.entity.Product;
 import ru.itone.jun2middle.shop.repository.OrderRepository;
@@ -41,11 +41,11 @@ public class OrderService {
      * передача в службу доставки
      *
      * @param productId ID продукта в заказе
-     * @param userId ID пользователя, который сделал заказ
+     * @param userId    ID пользователя, который сделал заказ
      * @return {@link Order} Возвращает успешно созданный и отправленный в службу доставки заказ
      * @throws ProductNotFoundException Продукт не найден
-     * @throws UserNotFoundException Пользователь не найден
-     * */
+     * @throws UserNotFoundException    Пользователь не найден
+     */
     @Transactional
     public Order createOrder(UUID productId, UUID userId) {
         var productSize = productRepository
@@ -75,9 +75,9 @@ public class OrderService {
      * Создание и запись заказа в БД магазина
      *
      * @param productId ID продукта в заказе
-     * @param userId ID пользователя, который сделал заказ
+     * @param userId    ID пользователя, который сделал заказ
      * @return {@link Order} Созданный заказ в магазине
-     * */
+     */
     private Order createOrderInShop(UUID productId, UUID userId) {
         Order order = Order.builder()
                 .productId(productId)
@@ -91,9 +91,9 @@ public class OrderService {
      *
      * @param order Заказ, сделанный в магазине
      * @return {@link ReserveOrderResponse} Зарезервированный заказ
-     * @throws ProductNotFoundException Неизвестный товар
+     * @throws ProductNotFoundException   Неизвестный товар
      * @throws ProductOutOfStockException Товар закончился на складе
-     * */
+     */
     private ReserveOrderResponse reserveOrderInWarehouse(Order order) {
         var reserveOrderRequest = ReserveOrderRequest.builder()
                 .shopOrderId(order.getId())
@@ -117,8 +117,9 @@ public class OrderService {
 
     /**
      * Передача заказа в службу доставки
+     *
      * @throws BadRequestException Некорректный запрос в сервис службы доставки
-     * */
+     */
     private void sendOrderToDeliveryService(SendOrderToDeliveryRequest sendOrderToDeliveryRequest) {
         restClient.post()
                 .uri(DELIVERY_SEND_ORDER_URI)

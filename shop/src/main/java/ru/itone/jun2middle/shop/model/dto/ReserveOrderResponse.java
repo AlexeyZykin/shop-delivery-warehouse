@@ -8,7 +8,7 @@ import java.util.UUID;
 
 /**
  * Ответ при успешном резервировании на складе
- * */
+ */
 @Value
 @Builder
 public class ReserveOrderResponse {

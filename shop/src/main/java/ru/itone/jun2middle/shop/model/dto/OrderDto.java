@@ -8,7 +8,7 @@ import java.util.UUID;
 
 /**
  * Заказ в магазине с ID заказа, ID товара и ID пользователя, который сделал заказ
- * */
+ */
 @Value
 @Builder
 public class OrderDto {

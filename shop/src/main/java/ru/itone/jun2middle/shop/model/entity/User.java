@@ -35,23 +35,23 @@ public class User {
 
     /**
      * ФИО пользователя
-     * */
+     */
     private String fio;
 
     /**
      * Email пользователя
-     * */
+     */
     private String email;
 
     /**
      * Координата X местоположения пользователя
-     * */
+     */
     @Column(name = "location_x")
     private Integer locationX;
 
     /**
      * Координата Y местоположения пользователя
-     * */
+     */
     @Column(name = "location_y")
     private Integer locationY;
 }

@@ -6,7 +6,7 @@ import lombok.Value;
 
 /**
  * Ответ апи при возникших исключениях
- * */
+ */
 @Value
 @Builder
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -14,17 +14,17 @@ public class ExceptionResponse {
 
     /**
      * HTTP-статус
-     * */
+     */
     String status;
 
     /**
      * Сообщение об исключении
-     * */
+     */
     String message;
 
     /**
      * Дата и время возникновения исключения
-     * */
+     */
     String timestamp;
 
 
