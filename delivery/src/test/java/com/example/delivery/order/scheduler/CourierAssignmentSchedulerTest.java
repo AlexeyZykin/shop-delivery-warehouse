@@ -1,7 +1,7 @@
 package com.example.delivery.order.scheduler;
 
-import com.example.delivery.courier.entity.Courier;
-import com.example.delivery.courier.entity.Courier.Transport;
+import com.example.delivery.courier.model.entity.Courier;
+import com.example.delivery.courier.model.entity.Courier.Transport;
 import com.example.delivery.order.entity.Order;
 import com.example.delivery.order.repository.OrderRepository;
 import com.example.delivery.courier.repository.CourierRepository;

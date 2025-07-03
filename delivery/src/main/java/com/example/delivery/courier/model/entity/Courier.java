@@ -1,4 +1,4 @@
-package com.example.delivery.courier.entity;
+package com.example.delivery.courier.model.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -62,7 +62,7 @@ public class Courier {
     public enum Transport {
         FOOT(1), // Максимальный размер заказа: 1
         MOTORCYCLE(2), // Максимальный размер заказа: 2
-        CAR(3);  // Максимальный размер заказа: 3
+        CAR(4);  // Максимальный размер заказа: 4
 
         private final int maxSize;
 
