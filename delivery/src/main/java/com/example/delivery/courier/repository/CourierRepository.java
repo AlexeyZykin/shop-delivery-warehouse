@@ -1,6 +1,6 @@
 package com.example.delivery.courier.repository;
 
-import com.example.delivery.courier.entity.Courier;
+import com.example.delivery.courier.model.entity.Courier;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;
