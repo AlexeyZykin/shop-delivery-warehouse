@@ -16,7 +16,7 @@ import ru.itone.warehouse.model.dto.ReserveOrderRequest;
 import ru.itone.warehouse.service.OrderService;
 
 @RestController
-@RequestMapping("api/warehouse/v1/order")
+@RequestMapping("/api/warehouse/v1/order")
 @RequiredArgsConstructor
 public class OrderController {
     private final OrderService orderService;

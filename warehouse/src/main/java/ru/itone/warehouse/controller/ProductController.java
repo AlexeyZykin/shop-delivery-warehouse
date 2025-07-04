@@ -19,7 +19,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("api/warehouse/v1")
+@RequestMapping("/api/warehouse/v1")
 @RequiredArgsConstructor
 public class ProductController {
     private final ProductService productService;
