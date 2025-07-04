@@ -12,12 +12,11 @@ import ru.itone.jun2middle.shop.exception.BadRequestException;
 import ru.itone.jun2middle.shop.exception.ProductNotFoundException;
 import ru.itone.jun2middle.shop.exception.ProductOutOfStockException;
 import ru.itone.jun2middle.shop.exception.UserNotFoundException;
+import ru.itone.jun2middle.shop.mapper.OrderMapper;
 import ru.itone.jun2middle.shop.model.dto.ExceptionResponse;
-import ru.itone.jun2middle.shop.model.dto.ReserveOrderRequest;
 import ru.itone.jun2middle.shop.model.dto.ReserveOrderResponse;
 import ru.itone.jun2middle.shop.model.dto.SendOrderToDeliveryRequest;
 import ru.itone.jun2middle.shop.model.entity.Order;
-import ru.itone.jun2middle.shop.model.entity.Product;
 import ru.itone.jun2middle.shop.repository.OrderRepository;
 import ru.itone.jun2middle.shop.repository.ProductRepository;
 import ru.itone.jun2middle.shop.repository.UserRepository;
@@ -34,6 +33,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final OrderMapper orderMapper;
     private final RestClient restClient;
 
     /**
@@ -48,9 +48,8 @@ public class OrderService {
      */
     @Transactional
     public Order createOrder(UUID productId, UUID userId) {
-        var productSize = productRepository
+        var product = productRepository
                 .findById(productId)
-                .map(Product::getSize)
                 .orElseThrow(() -> new ProductNotFoundException("Unknown product"));
         var user = userRepository
                 .findById(userId)
@@ -60,13 +59,8 @@ public class OrderService {
 
         var reserveOrderResponse = reserveOrderInWarehouse(createdOrder);
 
-        var createOrderDeliveryRequest = SendOrderToDeliveryRequest.builder()
-                .shopOrderId(createdOrder.getId())
-                .size(productSize)
-                .locationX(user.getLocationX())
-                .locationY(user.getLocationY())
-                .build();
-        sendOrderToDeliveryService(createOrderDeliveryRequest);
+        var sendOrderToDeliveryRequest = orderMapper.toRequest(createdOrder, product, user);
+        sendOrderToDeliveryService(sendOrderToDeliveryRequest);
 
         return createdOrder;
     }
@@ -95,10 +89,7 @@ public class OrderService {
      * @throws ProductOutOfStockException Товар закончился на складе
      */
     private ReserveOrderResponse reserveOrderInWarehouse(Order order) {
-        var reserveOrderRequest = ReserveOrderRequest.builder()
-                .shopOrderId(order.getId())
-                .productId(order.getProductId())
-                .build();
+        var reserveOrderRequest = orderMapper.toRequest(order);
 
         return restClient.post()
                 .uri(WAREHOUSE_RESERVE_ORDER_URI)

@@ -2,12 +2,15 @@ package ru.itone.jun2middle.shop.service;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mapstruct.factory.Mappers;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestClient;
+import ru.itone.jun2middle.shop.mapper.OrderMapper;
 import ru.itone.jun2middle.shop.model.dto.ReserveOrderRequest;
 import ru.itone.jun2middle.shop.model.dto.ReserveOrderResponse;
 import ru.itone.jun2middle.shop.model.dto.SendOrderToDeliveryRequest;
@@ -38,6 +41,8 @@ public class OrderServiceTest {
     UserRepository userRepository;
     @Mock
     RestClient restClient;
+    @Spy
+    OrderMapper orderMapper = Mappers.getMapper(OrderMapper.class);;
     @Mock
     private RestClient.RequestBodyUriSpec requestBodyUriSpec;
     @Mock
@@ -53,7 +58,6 @@ public class OrderServiceTest {
         var product = Product.builder()
                 .id(UUID.fromString("c1a7025a-3f61-4542-a9a5-2968d406ccab"))
                 .name("Стул")
-                .warehouseId(UUID.fromString("999aa405-d7eb-4a6e-88a5-272eaeefdd18"))
                 .size(2)
                 .build();
         var user = User.builder()
@@ -86,6 +90,7 @@ public class OrderServiceTest {
 
         orderService.createOrder(product.getId(), user.getId());
 
+        verify(orderMapper).toRequest(any(Order.class), any(Product.class), any(User.class));
         verify(productRepository).findById(product.getId());
         verify(userRepository).findById(user.getId());
         verify(orderRepository).save(any());
