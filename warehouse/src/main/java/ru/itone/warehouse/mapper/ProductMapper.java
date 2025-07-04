@@ -1,8 +1,8 @@
-package ru.itone.warehouse.product.mapper;
+package ru.itone.warehouse.mapper;
 
-import ru.itone.warehouse.product.dto.ProductRequest;
-import ru.itone.warehouse.product.dto.ProductDto;
-import ru.itone.warehouse.product.entity.Product;
+import ru.itone.warehouse.model.dto.ProductRequest;
+import ru.itone.warehouse.model.dto.ProductDto;
+import ru.itone.warehouse.model.entity.Product;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")

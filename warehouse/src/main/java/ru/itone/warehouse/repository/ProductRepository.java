@@ -1,7 +1,7 @@
-package ru.itone.warehouse.product.repository;
+package ru.itone.warehouse.repository;
 
 import org.springframework.data.jpa.repository.Query;
-import ru.itone.warehouse.product.entity.Product;
+import ru.itone.warehouse.model.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

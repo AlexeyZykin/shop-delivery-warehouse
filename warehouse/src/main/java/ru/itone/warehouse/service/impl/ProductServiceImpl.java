@@ -1,14 +1,15 @@
-package ru.itone.warehouse.product.service;
+package ru.itone.warehouse.service.impl;
 
 import ru.itone.warehouse.exception.WarehouseCapacityExceedException;
-import ru.itone.warehouse.product.dto.ProductRequest;
-import ru.itone.warehouse.product.dto.ProductDto;
-import ru.itone.warehouse.product.entity.Product;
-import ru.itone.warehouse.product.mapper.ProductMapper;
-import ru.itone.warehouse.product.repository.ProductRepository;
+import ru.itone.warehouse.model.dto.ProductRequest;
+import ru.itone.warehouse.model.dto.ProductDto;
+import ru.itone.warehouse.model.entity.Product;
+import ru.itone.warehouse.mapper.ProductMapper;
+import ru.itone.warehouse.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import ru.itone.warehouse.service.ProductService;
 
 import java.util.List;
 import java.util.Optional;

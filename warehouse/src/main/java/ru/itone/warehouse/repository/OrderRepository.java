@@ -1,6 +1,6 @@
-package ru.itone.warehouse.order.repository;
+package ru.itone.warehouse.repository;
 
-import ru.itone.warehouse.order.entity.Order;
+import ru.itone.warehouse.model.entity.Order;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

@@ -1,7 +1,7 @@
-package ru.itone.warehouse.product.service;
+package ru.itone.warehouse.service;
 
-import ru.itone.warehouse.product.dto.ProductRequest;
-import ru.itone.warehouse.product.dto.ProductDto;
+import ru.itone.warehouse.model.dto.ProductRequest;
+import ru.itone.warehouse.model.dto.ProductDto;
 
 import java.util.List;
 
