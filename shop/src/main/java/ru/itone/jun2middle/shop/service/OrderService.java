@@ -8,6 +8,8 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
+import ru.itone.jun2middle.shop.config.DeliveryApiConfig;
+import ru.itone.jun2middle.shop.config.WarehouseApiConfig;
 import ru.itone.jun2middle.shop.exception.BadRequestException;
 import ru.itone.jun2middle.shop.exception.ProductNotFoundException;
 import ru.itone.jun2middle.shop.exception.ProductOutOfStockException;
@@ -27,14 +29,13 @@ import java.util.UUID;
 @Service
 public class OrderService {
 
-    private static final String WAREHOUSE_RESERVE_ORDER_URI = "http://localhost:8080/api/warehouse/v1/order/reserve-order";
-    private static final String DELIVERY_SEND_ORDER_URI = "http://localhost:8080/api/delivery/v1/order/send-order";
-
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
     private final OrderMapper orderMapper;
     private final RestClient restClient;
+    private final DeliveryApiConfig deliveryApiConfig;
+    private final WarehouseApiConfig warehouseApiConfig;
 
     /**
      * Создание заказа в магазине, запрос на резервирование заказа на складе,
@@ -59,7 +60,7 @@ public class OrderService {
 
         var reserveOrderResponse = reserveOrderInWarehouse(createdOrder);
 
-        var sendOrderToDeliveryRequest = orderMapper.toRequest(createdOrder, product, user);
+        var sendOrderToDeliveryRequest = orderMapper.toSendOrderToDeliveryRequest(createdOrder, product, user);
         sendOrderToDeliveryService(sendOrderToDeliveryRequest);
 
         return createdOrder;
@@ -89,10 +90,10 @@ public class OrderService {
      * @throws ProductOutOfStockException Товар закончился на складе
      */
     private ReserveOrderResponse reserveOrderInWarehouse(Order order) {
-        var reserveOrderRequest = orderMapper.toRequest(order);
+        var reserveOrderRequest = orderMapper.toReserveOrderRequest(order);
 
         return restClient.post()
-                .uri(WAREHOUSE_RESERVE_ORDER_URI)
+                .uri(warehouseApiConfig.getReserveOrderUri())
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(reserveOrderRequest)
                 .retrieve()
@@ -113,7 +114,7 @@ public class OrderService {
      */
     private void sendOrderToDeliveryService(SendOrderToDeliveryRequest sendOrderToDeliveryRequest) {
         restClient.post()
-                .uri(DELIVERY_SEND_ORDER_URI)
+                .uri(deliveryApiConfig.getSendOrderUri())
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(sendOrderToDeliveryRequest)
                 .retrieve()

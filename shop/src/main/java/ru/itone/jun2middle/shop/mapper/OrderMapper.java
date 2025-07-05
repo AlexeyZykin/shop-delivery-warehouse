@@ -19,14 +19,14 @@ public interface OrderMapper {
     Order toEntity(OrderDto orderDto);
 
 
-    @Mapping(source = "order.id", target = "shopOrderId")
-    @Mapping(source = "product.size", target = "size")
-    @Mapping(source = "user.locationX", target = "locationX")
-    @Mapping(source = "user.locationY", target = "locationY")
-    SendOrderToDeliveryRequest toRequest(Order order, Product product, User user);
+    @Mapping(target = "shopOrderId", source = "order.id")
+    @Mapping(target = "size", source = "product.size")
+    @Mapping(target = "locationX", source = "user.locationX")
+    @Mapping(target = "locationY", source = "user.locationY")
+    SendOrderToDeliveryRequest toSendOrderToDeliveryRequest(Order order, Product product, User user);
 
-    @Mapping(source = "order.id", target = "shopOrderId")
-    @Mapping(source = "order.productId", target = "productId")
-    ReserveOrderRequest toRequest(Order order);
+    @Mapping(target = "shopOrderId", source = "order.id")
+    @Mapping(target = "productId", source = "order.productId")
+    ReserveOrderRequest toReserveOrderRequest(Order order);
 
 }

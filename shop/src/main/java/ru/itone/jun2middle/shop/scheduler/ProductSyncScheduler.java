@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import ru.itone.jun2middle.shop.config.WarehouseApiConfig;
 import ru.itone.jun2middle.shop.mapper.ProductMapper;
 import ru.itone.jun2middle.shop.model.dto.ExceptionResponse;
 import ru.itone.jun2middle.shop.model.dto.ProductDto;
@@ -23,11 +24,11 @@ import java.util.List;
 public class ProductSyncScheduler {
 
     private static final int SCHEDULER_TIMEOUT_MS = 10_000;
-    private static final String WAREHOUSE_FETCH_PRODUCTS_URI = "http://localhost:8080/api/warehouse/v1//products";
 
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
     private final RestClient restClient;
+    private final WarehouseApiConfig warehouseApiConfig;
 
     /**
      * Запрос продуктов со склада и запись их в БД магазина по расписанию
@@ -54,7 +55,7 @@ public class ProductSyncScheduler {
      */
     private List<Product> fetchProductsFromWarehouse() {
         List<ProductDto> products = restClient.get()
-                .uri(WAREHOUSE_FETCH_PRODUCTS_URI)
+                .uri(warehouseApiConfig.getFetchProductsUri())
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, ((request, response) -> {
                     final var exResponse = new ObjectMapper().readValue(response.getBody(), ExceptionResponse.class);
