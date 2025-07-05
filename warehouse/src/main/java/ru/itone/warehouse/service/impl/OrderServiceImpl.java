@@ -41,7 +41,7 @@ public class OrderServiceImpl implements OrderService {
                 });
 
         // Проверяем есть ли в наличии товар
-        if (product.getCount() <= 0) {
+        if (product.getCount() == 0) {
             log.warn("Product with productId = {} out of stock", request.getProductId());
             throw new ProductOutOfStockException("The product is out of stock");
         }
