@@ -1,12 +1,11 @@
-package ru.itone.warehouse.product.controller;
+package ru.itone.warehouse.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
-import ru.itone.warehouse.product.dto.ProductDto;
-import ru.itone.warehouse.product.dto.ProductRequest;
-import ru.itone.warehouse.product.service.ProductService;
+import ru.itone.warehouse.model.dto.ProductDto;
+import ru.itone.warehouse.model.dto.ProductRequest;
+import ru.itone.warehouse.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,9 +19,8 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("api/warehouse/v1")
+@RequestMapping("/api/warehouse/v1")
 @RequiredArgsConstructor
-@Slf4j
 public class ProductController {
     private final ProductService productService;
 

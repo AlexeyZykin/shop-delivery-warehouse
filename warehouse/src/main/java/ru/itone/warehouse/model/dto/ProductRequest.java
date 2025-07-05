@@ -1,4 +1,4 @@
-package ru.itone.warehouse.product.dto;
+package ru.itone.warehouse.model.dto;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

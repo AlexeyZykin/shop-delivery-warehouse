@@ -14,18 +14,6 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
-
-    @ExceptionHandler(ProductNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ExceptionResponse handleProductNotFound(ProductNotFoundException e) {
-        log.warn("Product not found: {}", e.getMessage());
-        return ExceptionResponse.builder()
-                .message(e.getMessage())
-                .code("PRODUCT_NOT_FOUND")
-                .status("NOT_FOUND")
-                .build();
-    }
-
     @ExceptionHandler({
             HttpMessageNotReadableException.class,
             ValidationException.class,
@@ -51,6 +39,28 @@ public class GlobalExceptionHandler {
                 .message(e.getMessage())
                 .code("WAREHOUSE_CAPACITY_EXCEED")
                 .status("BAD_REQUEST")
+                .build();
+    }
+
+    @ExceptionHandler(ProductOutOfStockException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ExceptionResponse handleProductOutOfStock(ProductOutOfStockException e) {
+        log.warn("Product out of stock: {}", e.getMessage());
+        return ExceptionResponse.builder()
+                .message(e.getMessage())
+                .code("PRODUCT_OUT_OF_STOCK")
+                .status("CONFLICT")
+                .build();
+    }
+
+    @ExceptionHandler(UnknownProductException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ExceptionResponse handleUnknownProduct(UnknownProductException e) {
+        log.warn("Unknown product: {}", e.getMessage());
+        return ExceptionResponse.builder()
+                .message(e.getMessage())
+                .code("UNKNOWN_PRODUCT")
+                .status("NOT_FOUND")
                 .build();
     }
 

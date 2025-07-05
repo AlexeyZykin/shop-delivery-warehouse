@@ -7,10 +7,9 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import ru.itone.warehouse.product.controller.ProductController;
-import ru.itone.warehouse.product.dto.ProductDto;
-import ru.itone.warehouse.product.dto.ProductRequest;
-import ru.itone.warehouse.product.service.ProductService;
+import ru.itone.warehouse.model.dto.ProductDto;
+import ru.itone.warehouse.model.dto.ProductRequest;
+import ru.itone.warehouse.service.ProductService;
 
 import java.util.List;
 

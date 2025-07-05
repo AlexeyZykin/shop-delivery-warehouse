@@ -1,4 +1,4 @@
-package ru.itone.warehouse.product;
+package ru.itone.warehouse.service;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -6,12 +6,12 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.itone.warehouse.exception.WarehouseCapacityExceedException;
-import ru.itone.warehouse.product.dto.ProductDto;
-import ru.itone.warehouse.product.dto.ProductRequest;
-import ru.itone.warehouse.product.entity.Product;
-import ru.itone.warehouse.product.mapper.ProductMapper;
-import ru.itone.warehouse.product.repository.ProductRepository;
-import ru.itone.warehouse.product.service.ProductServiceImpl;
+import ru.itone.warehouse.model.dto.ProductDto;
+import ru.itone.warehouse.model.dto.ProductRequest;
+import ru.itone.warehouse.model.entity.Product;
+import ru.itone.warehouse.mapper.ProductMapper;
+import ru.itone.warehouse.repository.ProductRepository;
+import ru.itone.warehouse.service.impl.ProductServiceImpl;
 
 import java.util.List;
 import java.util.Optional;
