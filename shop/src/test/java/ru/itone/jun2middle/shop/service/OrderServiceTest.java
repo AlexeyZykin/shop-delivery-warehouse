@@ -10,6 +10,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestClient;
+import ru.itone.jun2middle.shop.config.DeliveryApiConfig;
+import ru.itone.jun2middle.shop.config.WarehouseApiConfig;
 import ru.itone.jun2middle.shop.mapper.OrderMapper;
 import ru.itone.jun2middle.shop.model.dto.ReserveOrderRequest;
 import ru.itone.jun2middle.shop.model.dto.ReserveOrderResponse;
@@ -39,6 +41,10 @@ public class OrderServiceTest {
     ProductRepository productRepository;
     @Mock
     UserRepository userRepository;
+    @Mock
+    WarehouseApiConfig warehouseApiConfig;
+    @Mock
+    DeliveryApiConfig deliveryApiConfig;
     @Mock
     RestClient restClient;
     @Spy
@@ -76,6 +82,8 @@ public class OrderServiceTest {
         when(productRepository.findById(any())).thenReturn(Optional.of(product));
         when(userRepository.findById(any())).thenReturn(Optional.of(user));
         when(orderRepository.save(any())).thenReturn(order);
+        when(warehouseApiConfig.getReserveOrderUri()).thenReturn("uri");
+        when(deliveryApiConfig.getSendOrderUri()).thenReturn("uri");
 
         when(restClient.post()).thenReturn(requestBodyUriSpec);
         when(requestBodyUriSpec.uri(anyString())).thenReturn(requestBodySpec);
@@ -90,7 +98,7 @@ public class OrderServiceTest {
 
         orderService.createOrder(product.getId(), user.getId());
 
-        verify(orderMapper).toRequest(any(Order.class), any(Product.class), any(User.class));
+        verify(orderMapper).toSendOrderToDeliveryRequest(any(Order.class), any(Product.class), any(User.class));
         verify(productRepository).findById(product.getId());
         verify(userRepository).findById(user.getId());
         verify(orderRepository).save(any());

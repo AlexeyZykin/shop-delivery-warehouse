@@ -3,13 +3,13 @@ package ru.itone.jun2middle.shop.scheduler;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.web.client.RestClient;
+import ru.itone.jun2middle.shop.config.WarehouseApiConfig;
 import ru.itone.jun2middle.shop.mapper.ProductMapper;
 import ru.itone.jun2middle.shop.model.dto.ProductDto;
 import ru.itone.jun2middle.shop.model.entity.Product;
@@ -23,7 +23,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.argThat;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -34,6 +33,8 @@ class ProductSyncSchedulerTest {
     ProductRepository productRepository;
     @Spy
     ProductMapper productMapper = Mappers.getMapper(ProductMapper.class);
+    @Mock
+    WarehouseApiConfig warehouseApiConfig;
     @Mock
     RestClient restClient;
     @Mock
@@ -73,6 +74,7 @@ class ProductSyncSchedulerTest {
 
         when(productRepository.findAll()).thenReturn(List.of(existingProduct));
         when(productRepository.saveAll(anyList())).thenAnswer(inv -> inv.getArgument(0));
+        when(warehouseApiConfig.getFetchProductsUri()).thenReturn("uri");
 
         productSyncScheduler.updateShopInventory();
 
