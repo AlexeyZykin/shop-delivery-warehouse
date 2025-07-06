@@ -16,7 +16,6 @@ public class SendOrderToDeliveryRequest {
     /**
      * ID заказа в магазине
      */
-    @JsonProperty("shop_order_id")
     UUID shopOrderId;
 
     /**
@@ -27,13 +26,11 @@ public class SendOrderToDeliveryRequest {
     /**
      * Координата x пользователя, который сделал заказ
      */
-    @JsonProperty("location_x")
     Integer locationX;
 
     /**
      * Координата y пользователя, который сделал заказ
      */
-    @JsonProperty("location_y")
     Integer locationY;
 
 }

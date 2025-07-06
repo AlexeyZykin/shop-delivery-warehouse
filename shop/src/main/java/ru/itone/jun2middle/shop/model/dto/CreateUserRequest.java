@@ -23,11 +23,9 @@ public class CreateUserRequest {
     String email;
 
     @NotNull
-    @JsonProperty("location_x")
     Integer locationX;
 
     @NotNull
-    @JsonProperty("location_y")
     Integer locationY;
 
 

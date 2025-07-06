@@ -19,10 +19,8 @@ public class UserDto {
 
     String email;
 
-    @JsonProperty("location_x")
     Integer locationX;
 
-    @JsonProperty("location_y")
     Integer locationY;
 
 }
