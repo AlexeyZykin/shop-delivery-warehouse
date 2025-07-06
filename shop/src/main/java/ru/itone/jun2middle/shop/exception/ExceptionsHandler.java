@@ -15,9 +15,6 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import ru.itone.jun2middle.shop.model.dto.ExceptionResponse;
 import ru.itone.jun2middle.shop.util.DateTimeUtils;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Slf4j
 @RestControllerAdvice
 public class ExceptionsHandler {
