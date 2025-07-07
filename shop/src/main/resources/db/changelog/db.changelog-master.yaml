@@ -11,3 +11,16 @@ databaseChangeLog:
   - include:
       file: /init/create_orders_table.sql
       relativeToChangelogFile: true
+  - include:
+      file: /updates/01_create_type_status.sql
+      relativeToChangelogFile: true
+  - include:
+      file: /updates/02_add_status_orders_table.sql
+      relativeToChangelogFile: true
+  - include:
+      file: /updates/03_add_description_orders_table.sql
+      relativeToChangelogFile: true
+  - include:
+      file: /updates/04_add_price_products_table.sql
+      relativeToChangelogFile: true
+
