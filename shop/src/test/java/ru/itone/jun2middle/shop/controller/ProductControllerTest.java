@@ -39,7 +39,6 @@ class ProductControllerTest {
                 .id(UUID.fromString("c1a7025a-3f61-4542-a9a5-2968d406ccab"))
                 .name("Телефон sony ericsson")
                 .size(1)
-                .price(null)
                 .build();
 
         when(productMapper.toEntityFromRequest(any(CreateProductRequest.class))).thenReturn(new Product());

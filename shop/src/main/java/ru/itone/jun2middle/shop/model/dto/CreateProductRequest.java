@@ -37,9 +37,4 @@ public class CreateProductRequest {
     @Max(3)
     Integer size;
 
-    /**
-     * Цена товара
-     */
-    BigDecimal price;
-
 }
