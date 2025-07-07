@@ -39,21 +39,21 @@ public class OrderControllerTest {
                 .productId(UUID.fromString("999aa405-d7eb-4a6e-88a5-272eaeefdd18"))
                 .userId(UUID.fromString("14a88c98-d710-49ca-99c2-6c3749311b71"))
                 .build();
-        when(orderService.createOrder(any(), any())).thenReturn(new Order());
-        when(orderMapper.toDto(any())).thenReturn(orderDto);
+        when(orderService.createOrder(any(UUID.class), any(UUID.class))).thenReturn(new Order());
+        when(orderMapper.toDto(any(Order.class))).thenReturn(orderDto);
 
         mvc.perform(MockMvcRequestBuilders.post("/api/shop/v1/order/create-order")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {
-                            "product_id": "999aa405-d7eb-4a6e-88a5-272eaeefdd18",
-                            "user_id": "14a88c98-d710-49ca-99c2-6c3749311b71"
+                            "productId": "999aa405-d7eb-4a6e-88a5-272eaeefdd18",
+                            "userId": "14a88c98-d710-49ca-99c2-6c3749311b71"
                         }
                         """))
                 .andExpect(status().is2xxSuccessful())
                 .andExpect(jsonPath("$.id").value(orderDto.getId().toString()))
-                .andExpect(jsonPath("$.product_id").value(orderDto.getProductId().toString()))
-                .andExpect(jsonPath("$.user_id").value(orderDto.getUserId().toString()));
+                .andExpect(jsonPath("$.productId").value(orderDto.getProductId().toString()))
+                .andExpect(jsonPath("$.userId").value(orderDto.getUserId().toString()));
     }
 
     @Test
@@ -70,8 +70,8 @@ public class OrderControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
-                            "product_id": null,
-                            "user_id": null
+                            "productId": null,
+                            "userId": null
                         }
                         """))
                 .andExpect(status().isBadRequest())

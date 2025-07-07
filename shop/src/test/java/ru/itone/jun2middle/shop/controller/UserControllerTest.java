@@ -54,15 +54,15 @@ public class UserControllerTest {
                                 {
                                     "fio": "Кононова Юлия Александровна",
                                     "email": "test1@gmail.com",
-                                    "location_x": 123,
-                                    "location_y": 123
+                                    "locationX": 123,
+                                    "locationY": 123
                                 }
                               """))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.fio").value("Кононова Юлия Александровна"))
                 .andExpect(jsonPath("$.email").value("test1@gmail.com"))
-                .andExpect(jsonPath("$.location_x").value("123"))
-                .andExpect(jsonPath("$.location_y").value("123"));
+                .andExpect(jsonPath("$.locationX").value("123"))
+                .andExpect(jsonPath("$.locationY").value("123"));
     }
 
     @Test
@@ -73,8 +73,8 @@ public class UserControllerTest {
                                 {
                                     "fio": "Кононова Юлия Александровна",
                                     "email": "incorrect email",
-                                    "location_x": 123,
-                                    "location_y": 123
+                                    "locationX": 123,
+                                    "locationY": 123
                                 }
                               """))
                 .andExpect(status().isBadRequest());
@@ -88,8 +88,8 @@ public class UserControllerTest {
                                 {
                                     "fio": "",
                                     "email": "test1@gmail.com",
-                                    "location_x": 123,
-                                    "location_y": 123
+                                    "locationX": 123,
+                                    "locationY": 123
                                 }
                               """))
                 .andExpect(status().isBadRequest());
