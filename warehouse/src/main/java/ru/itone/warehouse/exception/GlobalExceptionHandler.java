@@ -64,6 +64,17 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
+    @ExceptionHandler(UnknownOrderException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ExceptionResponse handleUnknownOrder(UnknownOrderException e) {
+        log.warn("Unknown otder: {}", e.getMessage());
+        return ExceptionResponse.builder()
+                .message(e.getMessage())
+                .code("UNKNOWN_ORDER")
+                .status("NOT_FOUND")
+                .build();
+    }
+
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ExceptionResponse handleOtherException(Exception e) {
