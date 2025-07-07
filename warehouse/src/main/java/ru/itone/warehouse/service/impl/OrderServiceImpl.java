@@ -5,8 +5,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import ru.itone.warehouse.exception.ProductOutOfStockException;
+import ru.itone.warehouse.exception.UnknownOrderException;
 import ru.itone.warehouse.exception.UnknownProductException;
 import ru.itone.warehouse.model.dto.OrderDto;
+import ru.itone.warehouse.model.dto.OrderToDeliverRequest;
 import ru.itone.warehouse.model.dto.ReserveOrderRequest;
 import ru.itone.warehouse.model.entity.Order;
 import ru.itone.warehouse.mapper.OrderMapper;
@@ -56,5 +58,20 @@ public class OrderServiceImpl implements OrderService {
                 .build();
 
         return orderMapper.toDto(orderRepository.save(order));
+    }
+
+    /**
+     * Выдача заказа курьеру по shopOrderId
+     *
+     * @param request shopOrderId заказа
+     * @throws UnknownOrderException если нет заказа с таким shopOrderId
+     */
+    @Transactional
+    @Override
+    public void orderToDeliver(OrderToDeliverRequest request) {
+        Order order = orderRepository.findByShopOrderId(request.getShopOrderId())
+                .orElseThrow(() -> new UnknownOrderException("Unknown order"));
+        orderRepository.delete(order);
+        log.info("Order {} delivered", request.getShopOrderId());
     }
 }

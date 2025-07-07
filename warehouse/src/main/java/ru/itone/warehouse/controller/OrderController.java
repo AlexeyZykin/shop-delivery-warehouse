@@ -12,8 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 import ru.itone.warehouse.exception.ProductOutOfStockException;
 import ru.itone.warehouse.exception.UnknownProductException;
 import ru.itone.warehouse.model.dto.OrderDto;
+import ru.itone.warehouse.model.dto.OrderToDeliverRequest;
 import ru.itone.warehouse.model.dto.ReserveOrderRequest;
 import ru.itone.warehouse.service.OrderService;
+import ru.itone.warehouse.exception.UnknownOrderException;
 
 @RestController
 @RequestMapping("/api/warehouse/v1/order")
@@ -35,5 +37,19 @@ public class OrderController {
     @PostMapping("/reserve-order")
     public ResponseEntity<OrderDto> reserveOrder(@Valid @RequestBody ReserveOrderRequest request) {
         return ResponseEntity.ok(orderService.reserveOrder(request));
+    }
+
+    /**
+     * Выдача заказа курьеру по shopOrderId
+     *
+     * @param request c shopOrderId
+     * @return 200 OK если заказ выдан
+     * @throws UnknownOrderException если нет заказа с таким shopOrderId
+     * @throws RuntimeException      если произошла любая другая ошибка
+     */
+    @PostMapping("/order-to-deliver")
+    public ResponseEntity<Void> orderToDeliver(@Valid @RequestBody OrderToDeliverRequest request) {
+        orderService.orderToDeliver(request);
+        return ResponseEntity.ok().build();
     }
 }
