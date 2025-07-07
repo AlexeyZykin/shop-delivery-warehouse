@@ -30,7 +30,6 @@ public class Product {
      * Уникальный идентификатор товара
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     /**

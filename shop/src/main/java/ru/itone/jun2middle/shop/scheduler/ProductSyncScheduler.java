@@ -8,6 +8,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import ru.itone.jun2middle.shop.config.WarehouseApiConfig;
 import ru.itone.jun2middle.shop.mapper.ProductMapper;
@@ -35,19 +36,23 @@ public class ProductSyncScheduler {
      */
     @Scheduled(fixedRate = SCHEDULER_TIMEOUT_MS)
     public void updateShopInventory() {
-        var productsFromWarehouse = fetchProductsFromWarehouse();
+        try {
+            var productsFromWarehouse = fetchProductsFromWarehouse();
 
-        var productIdsFromShop = productRepository.findAll()
-                .stream()
-                .map(Product::getId)
-                .toList();
+            var productIdsFromShop = productRepository.findAll()
+                    .stream()
+                    .map(Product::getId)
+                    .toList();
 
-        var newProducts = productsFromWarehouse
-                .stream()
-                .filter(p -> !productIdsFromShop.contains(p.getId()))
-                .toList();
+            var newProducts = productsFromWarehouse
+                    .stream()
+                    .filter(p -> !productIdsFromShop.contains(p.getId()))
+                    .toList();
 
-        productRepository.saveAll(newProducts);
+            productRepository.saveAll(newProducts);
+        } catch (ResourceAccessException e) {
+            log.error("Warehouse service unavailable: {}", e.getMessage());
+        }
     }
 
     /**

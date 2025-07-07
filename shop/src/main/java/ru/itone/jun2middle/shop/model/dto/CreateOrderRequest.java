@@ -15,11 +15,9 @@ import java.util.UUID;
 public class CreateOrderRequest {
 
     @NotNull(message = "Product ID is missing")
-    @JsonProperty("product_id")
     UUID productId;
 
     @NotNull(message = "User ID is missing")
-    @JsonProperty("user_id")
     UUID userId;
 
 }

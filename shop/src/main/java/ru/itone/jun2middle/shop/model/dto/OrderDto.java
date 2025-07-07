@@ -15,10 +15,8 @@ public class OrderDto {
 
     UUID id;
 
-    @JsonProperty("product_id")
     UUID productId;
 
-    @JsonProperty("user_id")
     UUID userId;
 
 }

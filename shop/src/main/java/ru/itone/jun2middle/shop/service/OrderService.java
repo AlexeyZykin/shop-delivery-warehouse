@@ -3,6 +3,7 @@ package ru.itone.jun2middle.shop.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -11,6 +12,8 @@ import org.springframework.web.client.RestClient;
 import ru.itone.jun2middle.shop.config.DeliveryApiConfig;
 import ru.itone.jun2middle.shop.config.WarehouseApiConfig;
 import ru.itone.jun2middle.shop.exception.BadRequestException;
+import ru.itone.jun2middle.shop.exception.ConflictException;
+import ru.itone.jun2middle.shop.exception.NotFoundException;
 import ru.itone.jun2middle.shop.exception.ProductNotFoundException;
 import ru.itone.jun2middle.shop.exception.ProductOutOfStockException;
 import ru.itone.jun2middle.shop.exception.UserNotFoundException;
@@ -26,6 +29,7 @@ import ru.itone.jun2middle.shop.repository.UserRepository;
 import java.util.UUID;
 
 @AllArgsConstructor
+@Slf4j
 @Service
 public class OrderService {
 
@@ -91,7 +95,7 @@ public class OrderService {
      */
     private ReserveOrderResponse reserveOrderInWarehouse(Order order) {
         var reserveOrderRequest = orderMapper.toReserveOrderRequest(order);
-
+        log.info("Reserve order request: {}", reserveOrderRequest);
         return restClient.post()
                 .uri(warehouseApiConfig.getReserveOrderUri())
                 .contentType(MediaType.APPLICATION_JSON)
@@ -100,7 +104,10 @@ public class OrderService {
                 .onStatus(HttpStatusCode::is4xxClientError, (request, response) -> {
                     final var exResponse = new ObjectMapper().readValue(response.getBody(), ExceptionResponse.class);
                     switch (response.getStatusCode().value()) {
-                        case 404 -> throw new ProductNotFoundException(exResponse.getMessage());
+                        case 400 -> throw new BadRequestException(exResponse.getMessage());
+                        case 404 -> {
+                            log.error(exResponse.getMessage());
+                            throw new ProductNotFoundException(exResponse.getMessage());}
                         case 409 -> throw new ProductOutOfStockException(exResponse.getMessage());
                     }
                 })
@@ -113,6 +120,7 @@ public class OrderService {
      * @throws BadRequestException Некорректный запрос в сервис службы доставки
      */
     private void sendOrderToDeliveryService(SendOrderToDeliveryRequest sendOrderToDeliveryRequest) {
+        log.info("Send order to delivery request: {}, uri: {}", sendOrderToDeliveryRequest, deliveryApiConfig.getSendOrderUri());
         restClient.post()
                 .uri(deliveryApiConfig.getSendOrderUri())
                 .contentType(MediaType.APPLICATION_JSON)
@@ -120,7 +128,11 @@ public class OrderService {
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, (request, response) -> {
                     final var exResponse = new ObjectMapper().readValue(response.getBody(), ExceptionResponse.class);
-                    throw new BadRequestException(exResponse.getMessage());
+                    switch (response.getStatusCode().value()) {
+                        case 400 -> throw new BadRequestException(exResponse.getMessage());
+                        case 404 -> throw new NotFoundException(exResponse.getMessage());
+                        case 409 -> throw new ConflictException(exResponse.getMessage());
+                    }
                 })
                 .toBodilessEntity();
     }

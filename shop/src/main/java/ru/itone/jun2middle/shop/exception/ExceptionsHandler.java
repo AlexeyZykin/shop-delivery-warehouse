@@ -112,4 +112,30 @@ public class ExceptionsHandler {
                 .status(HttpStatus.BAD_REQUEST)
                 .body(exceptionResponse);
     }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ExceptionResponse> handleNotFoundException(NotFoundException e) {
+        log(e);
+        var exceptionResponse = ExceptionResponse.builder()
+                .status(HttpStatus.NOT_FOUND.name())
+                .message(e.getMessage())
+                .timestamp(DateTimeUtils.getCurrentDateTime())
+                .build();
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(exceptionResponse);
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ExceptionResponse> handleConflictException(ConflictException e) {
+        log(e);
+        var exceptionResponse = ExceptionResponse.builder()
+                .status(HttpStatus.CONFLICT.name())
+                .message(e.getMessage())
+                .timestamp(DateTimeUtils.getCurrentDateTime())
+                .build();
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(exceptionResponse);
+    }
 }
