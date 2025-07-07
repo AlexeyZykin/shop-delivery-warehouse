@@ -4,10 +4,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;;
+import org.mockito.junit.jupiter.MockitoExtension;
 import ru.itone.warehouse.exception.ProductOutOfStockException;
+import ru.itone.warehouse.exception.UnknownOrderException;
 import ru.itone.warehouse.exception.UnknownProductException;
 import ru.itone.warehouse.model.dto.OrderDto;
+import ru.itone.warehouse.model.dto.OrderToDeliverRequest;
 import ru.itone.warehouse.model.dto.ReserveOrderRequest;
 import ru.itone.warehouse.model.entity.Order;
 import ru.itone.warehouse.mapper.OrderMapper;
@@ -131,5 +133,41 @@ public class OrderServiceImplTest {
         verify(productRepository, never()).save(any());
         verify(orderRepository, never()).save(any());
         verify(orderMapper, never()).toDto(any());
+    }
+
+    @Test
+    void orderToDeliver_success() {
+        UUID shopOrderId = UUID.randomUUID();
+        OrderToDeliverRequest request = OrderToDeliverRequest.builder()
+                .shopOrderId(shopOrderId)
+                .build();
+
+        Order order = Order.builder()
+                .shopOrderId(shopOrderId)
+                .productId(UUID.randomUUID())
+                .build();
+
+        when(orderRepository.findByShopOrderId(shopOrderId)).thenReturn(Optional.of(order));
+        orderService.orderToDeliver(request);
+
+        verify(orderRepository).findByShopOrderId(shopOrderId);
+        verify(orderRepository).delete(order);
+    }
+
+    @Test
+    void orderToDeliver_orderNotFound() {
+        UUID shopOrderId = UUID.randomUUID();
+        OrderToDeliverRequest request = OrderToDeliverRequest.builder()
+                .shopOrderId(shopOrderId)
+                .build();
+
+        when(orderRepository.findByShopOrderId(shopOrderId)).thenReturn(Optional.empty());
+
+        assertThrows(
+                UnknownOrderException.class,
+                () -> orderService.orderToDeliver(request)
+        );
+        verify(orderRepository).findByShopOrderId(shopOrderId);
+        verify(orderRepository, never()).delete(any());
     }
 }
