@@ -2,6 +2,8 @@ package com.example.delivery.order.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -70,5 +72,13 @@ public class Order {
     @PrePersist
     public void prePersist() {
         this.createDate = Instant.now();
+    }
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private OrderStatus status = OrderStatus.NEW;
+
+    public enum OrderStatus {
+        NEW, DELIVERY, SUCCESS, ERROR
     }
 }
