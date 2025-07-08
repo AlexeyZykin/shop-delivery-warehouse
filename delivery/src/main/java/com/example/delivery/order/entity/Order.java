@@ -14,6 +14,8 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 import org.springframework.data.annotation.CreatedDate;
 
 import java.time.Instant;
@@ -74,8 +76,9 @@ public class Order {
         this.createDate = Instant.now();
     }
 
+    @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     private OrderStatus status = OrderStatus.NEW;
 
     public enum OrderStatus {
