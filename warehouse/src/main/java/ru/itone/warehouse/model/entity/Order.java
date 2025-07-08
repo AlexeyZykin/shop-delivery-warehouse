@@ -13,6 +13,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 
 import java.util.UUID;
 
@@ -51,8 +53,8 @@ public class Order {
      * Статус заказа
      */
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private Status status;
+    @JdbcType(PostgreSQLEnumJdbcType.class)
+    private Status status = Status.NEW;
 
     public enum Status {
         NEW, DELIVERY, SUCCESS, ERROR
