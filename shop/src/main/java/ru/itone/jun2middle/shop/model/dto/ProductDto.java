@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Builder;
 import lombok.Value;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 
@@ -20,5 +21,7 @@ public class ProductDto {
     String name;
 
     Integer size;
+
+    BigDecimal price;
 
 }
