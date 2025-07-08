@@ -2,6 +2,8 @@ package com.example.delivery.order.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -12,6 +14,8 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 import org.springframework.data.annotation.CreatedDate;
 
 import java.time.Instant;
@@ -70,5 +74,14 @@ public class Order {
     @PrePersist
     public void prePersist() {
         this.createDate = Instant.now();
+    }
+
+    @Column(name = "status", nullable = false)
+    @Enumerated(EnumType.STRING)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
+    private OrderStatus status = OrderStatus.NEW;
+
+    public enum OrderStatus {
+        NEW, DELIVERY, SUCCESS, ERROR
     }
 }
