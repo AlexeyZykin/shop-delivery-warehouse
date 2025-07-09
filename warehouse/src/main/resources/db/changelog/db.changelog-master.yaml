@@ -1,3 +1,56 @@
 databaseChangeLog:
-  - includeAll:
-      path: db/changelog/0-init
+  - changeSet:
+      id: 001
+      author: anastasia
+      changes:
+        - sqlFile:
+            path: 0-init/001-warehouse_scheme.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 002
+      author: anastasia
+      changes:
+        - sqlFile:
+            path: 0-init/002-create_products.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 003
+      author: anastasia
+      changes:
+        - sqlFile:
+            path: 0-init/003-create_orders.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 004
+      author: anastasia
+      changes:
+        - sqlFile:
+            path: 0-init/004-create_order_status_enum.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 005
+      author: anastasia
+      changes:
+        - sqlFile:
+            path: 0-init/005-add_status_column.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 006
+      author: anastasia
+      changes:
+        - sqlFile:
+            path: 0-init/006-update_status.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 007
+      author: anastasia
+      changes:
+        - sqlFile:
+            path: 0-init/007-set_status_default.sql
+            relativeToChangelogFile: true

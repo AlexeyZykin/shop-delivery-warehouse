@@ -1,0 +1,1 @@
+UPDATE warehouse.orders SET status = 'SUCCESS' WHERE status IS NULL;
