@@ -15,6 +15,7 @@ import ru.itone.jun2middle.shop.model.dto.ProductDto;
 import ru.itone.jun2middle.shop.model.entity.Product;
 import ru.itone.jun2middle.shop.repository.ProductRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.StreamSupport;
@@ -47,8 +48,8 @@ class ProductSyncSchedulerTest {
 
     @Test
     void updateShopInventory_saveNonExistsProduct() {
-        var existingProduct = new Product(UUID.randomUUID(), "Телефон", 1);
-        var newProductFromWarehouse = new Product(UUID.randomUUID(), "Ноутбук", 1);
+        var existingProduct = new Product(UUID.randomUUID(), "Телефон", 1, BigDecimal.ONE);
+        var newProductFromWarehouse = new Product(UUID.randomUUID(), "Ноутбук", 1, BigDecimal.ONE);
 
         var existingProductDto = ProductDto.builder()
                 .id(existingProduct.getId())

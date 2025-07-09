@@ -42,13 +42,15 @@ public class OrderServiceTest {
     @Mock
     UserRepository userRepository;
     @Mock
+    OrderStatusHandler statusHandler;
+    @Mock
     WarehouseApiConfig warehouseApiConfig;
     @Mock
     DeliveryApiConfig deliveryApiConfig;
-    @Mock
-    RestClient restClient;
     @Spy
     OrderMapper orderMapper = Mappers.getMapper(OrderMapper.class);;
+    @Mock
+    RestClient restClient;
     @Mock
     private RestClient.RequestBodyUriSpec requestBodyUriSpec;
     @Mock

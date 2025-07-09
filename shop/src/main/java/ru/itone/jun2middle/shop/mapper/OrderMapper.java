@@ -13,11 +13,11 @@ import ru.itone.jun2middle.shop.model.entity.User;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface OrderMapper {
 
+    @Mapping(target = "orderStatus", source = "status")
     OrderDto toDto(Order order);
 
     @Mapping(target = "id", ignore = true)
     Order toEntity(OrderDto orderDto);
-
 
     @Mapping(target = "shopOrderId", source = "order.id")
     @Mapping(target = "size", source = "product.size")
