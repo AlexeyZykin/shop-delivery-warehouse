@@ -138,4 +138,17 @@ public class ExceptionsHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(exceptionResponse);
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ExceptionResponse> handleIllegalArgumentException(IllegalArgumentException e) {
+        log(e);
+        var exceptionResponse = ExceptionResponse.builder()
+                .status(HttpStatus.BAD_REQUEST.name())
+                .message(e.getMessage())
+                .timestamp(DateTimeUtils.getCurrentDateTime())
+                .build();
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(exceptionResponse);
+    }
 }

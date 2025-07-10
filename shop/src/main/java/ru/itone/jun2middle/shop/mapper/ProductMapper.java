@@ -15,9 +15,6 @@ public interface ProductMapper {
 
     Product toEntity(ProductDto dto);
 
-
-    //todo(Убрать игнорирование, когда в бд появится price)
-    @Mapping(target = "price", ignore = true)
     ProductDto toDto(Product entity);
 
 }

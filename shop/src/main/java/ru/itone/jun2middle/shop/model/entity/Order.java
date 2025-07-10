@@ -54,16 +54,11 @@ public class Order {
      **/
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
-    private Status status;
+    private OrderStatus status;
 
     /**
      * Описание причины (ошибки) отмены заказа
      */
     private String description;
-
-    @Getter
-    public enum Status {
-        NEW, DELIVERY, SUCCESS, ERROR
-    }
 
 }
