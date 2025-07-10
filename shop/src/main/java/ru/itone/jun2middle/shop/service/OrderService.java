@@ -145,7 +145,6 @@ public class OrderService {
                     }
                 })
                 .toBodilessEntity();
-        statusHandler.handle(OrderStatus.SUCCESS, sendOrderToDeliveryRequest.getShopOrderId());
     }
 
 }
