@@ -42,7 +42,7 @@ public class OrderServiceTest {
     @Mock
     UserRepository userRepository;
     @Mock
-    OrderStatusHandler statusHandler;
+    OrderStatusService orderStatusService;
     @Mock
     WarehouseApiConfig warehouseApiConfig;
     @Mock

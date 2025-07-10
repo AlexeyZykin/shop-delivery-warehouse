@@ -36,7 +36,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
-    private final OrderStatusHandler statusHandler;
+    private final OrderStatusService orderStatusService;
     private final OrderMapper orderMapper;
     private final RestClient restClient;
     private final DeliveryApiConfig deliveryApiConfig;
@@ -104,7 +104,7 @@ public class OrderService {
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, (request, response) -> {
                     final var exResponse = new ObjectMapper().readValue(response.getBody(), ExceptionResponse.class);
-                    statusHandler.handleWithDescription(
+                    orderStatusService.updateOrderStatus(
                             OrderStatus.ERROR,
                             exResponse.getMessage(),
                             reserveOrderRequest.getShopOrderId()
@@ -125,7 +125,7 @@ public class OrderService {
      */
     private void sendOrderToDeliveryService(SendOrderToDeliveryRequest sendOrderToDeliveryRequest) {
         log.info("Send order to delivery request: {}, uri: {}", sendOrderToDeliveryRequest, deliveryApiConfig.getSendOrderUri());
-        statusHandler.handle(OrderStatus.DELIVERY, sendOrderToDeliveryRequest.getShopOrderId());
+        orderStatusService.updateOrderStatus(OrderStatus.DELIVERY, null, sendOrderToDeliveryRequest.getShopOrderId());
         restClient.post()
                 .uri(deliveryApiConfig.getSendOrderUri())
                 .contentType(MediaType.APPLICATION_JSON)
@@ -133,7 +133,7 @@ public class OrderService {
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError, (request, response) -> {
                     final var exResponse = new ObjectMapper().readValue(response.getBody(), ExceptionResponse.class);
-                    statusHandler.handleWithDescription(
+                    orderStatusService.updateOrderStatus(
                             OrderStatus.ERROR,
                             exResponse.getMessage(),
                             sendOrderToDeliveryRequest.getShopOrderId()

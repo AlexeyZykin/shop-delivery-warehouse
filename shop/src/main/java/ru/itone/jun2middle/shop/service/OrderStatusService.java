@@ -14,23 +14,9 @@ import java.util.UUID;
 @AllArgsConstructor
 @Transactional
 @Service
-public class OrderStatusHandler {
+public class OrderStatusService {
 
     private final OrderRepository orderRepository;
-
-    /**
-     * Обновление статуса заказа
-     *
-     * @param status  новый статус
-     * @param orderId ID заказа
-     * @throws NotFoundException Заказ не найден
-     */
-    public void handle(OrderStatus status, UUID orderId) {
-        Order order = orderRepository.findById(orderId)
-                .orElseThrow(() -> new NotFoundException("Order not found"));
-
-        order.setStatus(status);
-    }
 
     /**
      * Обновление статуса заказа с описанием
@@ -40,7 +26,7 @@ public class OrderStatusHandler {
      * @param orderId     ID заказа
      * @throws NotFoundException Заказ не найден
      */
-    public void handleWithDescription(OrderStatus status, String description, UUID orderId) {
+    public void updateOrderStatus(OrderStatus status, String description, UUID orderId) {
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(() -> new NotFoundException("Order not found"));
 

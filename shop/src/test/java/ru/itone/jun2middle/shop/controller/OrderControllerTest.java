@@ -12,7 +12,7 @@ import ru.itone.jun2middle.shop.model.dto.OrderStatusDto;
 import ru.itone.jun2middle.shop.model.entity.Order;
 import ru.itone.jun2middle.shop.model.entity.OrderStatus;
 import ru.itone.jun2middle.shop.service.OrderService;
-import ru.itone.jun2middle.shop.service.OrderStatusHandler;
+import ru.itone.jun2middle.shop.service.OrderStatusService;
 
 import java.util.UUID;
 
@@ -33,7 +33,7 @@ public class OrderControllerTest {
     OrderService orderService;
 
     @MockBean
-    OrderStatusHandler orderStatusHandler;
+    OrderStatusService orderStatusService;
 
     @MockBean
     OrderMapper orderMapper;
